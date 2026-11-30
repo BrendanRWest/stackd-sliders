@@ -92,11 +92,78 @@ public class UserInterface {
 
     public static void displayAddDrinkMenu(){
         boolean condition = true;
+        boolean condition2 = true;
+        String drinkSize = "";
         String drinkType = "";
 
+        while(condition){
+            System.out.println("What type of drink would you like?");
+            System.out.println("1) Soda");
+            System.out.println("2) Iced Tea");
+            System.out.println("3) Lemonade");
+            System.out.println("4) Beer");
+            System.out.println("5) Cocktail");
+            System.out.print("Your choice: ");
 
+            String choice = scan.nextLine();
 
-        System.out.println("What type of drink would you like?");
+            switch(choice){
+                case "1":
+                    drinkType = "Soda";
+                    condition = false;
+                    break;
+                case "2":
+                    drinkType = "Iced Tea";
+                    condition = false;
+                    break;
+                case "3":
+                    drinkType = "Lemonade";
+                    condition = false;
+                    break;
+                case "4":
+                    drinkType = "Beer";
+                    condition = false;
+                    break;
+                case "5":
+                    drinkType = "Cocktail";
+                    condition = false;
+                    break;
+                default:
+                    System.out.println("Invalid choice, please try again.");
+                    break;
+            }
+        }
+
+        while(condition2){
+            System.out.println("What size of drink would you like?");
+            System.out.println("1) Small (12oz)");
+            System.out.println("2) Medium (16oz)");
+            System.out.println("3) Large (24oz)");
+            System.out.print("Your choice: ");
+
+            String choice2 = scan.nextLine();
+
+            switch(choice2){
+                case "1":
+                    drinkSize = "Small";
+                    condition2 = false;
+                    break;
+                case "2":
+                    drinkSize = "Medium";
+                    condition2 = false;
+                    break;
+                case "3":
+                    drinkSize = "Large";
+                    condition2 = false;
+                    break;
+                default:
+                    System.out.println("Invalid choice, please try again.");
+                    break;
+            }
+        }
+
+        Drink newDrink = new Drink(drinkSize, drinkType);
+        newOrder.addItem(newDrink);
     }
 
     public static void displayAddSideMenu(){
@@ -384,6 +451,7 @@ public class UserInterface {
             System.out.println("7) Spinach");
             System.out.println("8) Bell Peppers");
             System.out.println("0) None");
+            System.out.print("Your choice: ");
 
             String choice = scan.nextLine();
 
@@ -451,6 +519,7 @@ public class UserInterface {
             System.out.println("5) Buffalo");
             System.out.println("6) Ranch");
             System.out.println("0) None");
+            System.out.print("Your choice: ");
 
             String choice = scan.nextLine();
 
@@ -503,6 +572,7 @@ public class UserInterface {
             System.out.println("Would you like your burger well done?");
             System.out.println("1) Yes");
             System.out.println("2) No");
+            System.out.print("Your choice: ");
 
             String choice = scan.nextLine();
 
