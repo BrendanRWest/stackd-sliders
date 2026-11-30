@@ -28,8 +28,7 @@ public class Order {
 
     @Override
     public String toString() {
-        return "Order{" +
-                "items=" + items +
-                '}';
+        return "Current Order: " +
+                items;
     }
 }
