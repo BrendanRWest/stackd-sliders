@@ -16,7 +16,7 @@ public class Side implements Item{
 
     @Override
     public BigDecimal getPrice() {
-        return null;
+        return new BigDecimal("5.00");
     }
 
     @Override
