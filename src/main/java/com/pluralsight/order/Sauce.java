@@ -10,6 +10,6 @@ public class Sauce extends Topping{
 
     @Override
     public BigDecimal getPrice(int numOfSliders) {
-        return null;
+        return BigDecimal.ZERO;
     }
 }
