@@ -7,7 +7,7 @@ public class UserInterface {
     private Scanner scan = new Scanner(System.in);
 
     public static void display(){
-
+        displayHomeMenu();
     }
 
     public static void displayHomeMenu(){
@@ -27,6 +27,10 @@ public class UserInterface {
     }
 
     public static void displayAddSideMenu(){
+
+    }
+
+    public static void displayCheckoutMenu(){
 
     }
 }
