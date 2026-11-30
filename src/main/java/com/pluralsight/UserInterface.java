@@ -83,10 +83,20 @@ public class UserInterface {
 
         addProtein(newBurger);
         addCheese(newBurger);
+        addRegularTopping(newBurger);
+        addSauce(newBurger);
+        newBurger.setWellDone(wellDoneInput());
+
+        newOrder.addItem(newBurger);
     }
 
     public static void displayAddDrinkMenu(){
+        boolean condition = true;
+        String drinkType = "";
 
+
+
+        System.out.println("What type of drink would you like?");
     }
 
     public static void displayAddSideMenu(){
@@ -426,5 +436,90 @@ public class UserInterface {
                     break;
             }
         }
+    }
+
+    private static void addSauce(Burger burger){
+        boolean condition = true;
+        String name;
+
+        while(condition){
+            System.out.println("Please select the sauce you'd like to add");
+            System.out.println("1) Ketchup");
+            System.out.println("2) Mustard");
+            System.out.println("3) Mayo");
+            System.out.println("4) BBQ Sauce");
+            System.out.println("5) Buffalo");
+            System.out.println("6) Ranch");
+            System.out.println("0) None");
+
+            String choice = scan.nextLine();
+
+            switch(choice){
+                case "1":
+                    name = "Ketchup";
+                    Topping sauce = new Sauce(name);
+                    burger.addTopping(sauce);
+                    break;
+                case "2":
+                    name = "Mustard";
+                    sauce = new Sauce(name);
+                    burger.addTopping(sauce);
+                    break;
+                case "3":
+                    name = "Mayo";
+                    sauce = new Sauce(name);
+                    burger.addTopping(sauce);
+                    break;
+                case "4":
+                    name = "BBQ Sauce";
+                    sauce = new Sauce(name);
+                    burger.addTopping(sauce);
+                    break;
+                case "5":
+                    name = "Buffalo";
+                    sauce = new Sauce(name);
+                    burger.addTopping(sauce);
+                    break;
+                case "6":
+                    name = "Ranch";
+                    sauce = new Sauce(name);
+                    burger.addTopping(sauce);
+                    break;
+                case "0":
+                    condition = false;
+                    break;
+                default:
+                    System.out.println("Invalid input, please try again.");
+                    break;
+            }
+        }
+    }
+
+    private static boolean wellDoneInput(){
+        boolean condition = true;
+        boolean wellDone = false;
+
+        while(condition){
+            System.out.println("Would you like your burger well done?");
+            System.out.println("1) Yes");
+            System.out.println("2) No");
+
+            String choice = scan.nextLine();
+
+            switch (choice){
+                case "1":
+                    wellDone = true;
+                    condition = false;
+                    break;
+                case "2":
+                    wellDone = false;
+                    condition = false;
+                    break;
+                default:
+                    System.out.println("Invalid input, please try again.");
+                    break;
+            }
+        }
+        return wellDone;
     }
 }

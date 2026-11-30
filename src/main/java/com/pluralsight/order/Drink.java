@@ -22,12 +22,23 @@ public class Drink implements Item{
 
     @Override
     public BigDecimal getPrice() {
-        if(size.equalsIgnoreCase("small")){
-            return new BigDecimal("2.00");
-        } else if(size.equalsIgnoreCase("medium")){
-            return new BigDecimal("2.50");
-        } else{
-            return new BigDecimal("3.00");
+        if(typeOfDrink.equalsIgnoreCase("Beer") ||
+        typeOfDrink.equalsIgnoreCase("Cocktail")){
+            if(size.equalsIgnoreCase("small")){
+                return new BigDecimal("5.00");
+            } else if(size.equalsIgnoreCase("medium")){
+                return new BigDecimal("6.50");
+            } else{
+                return new BigDecimal("8.50");
+            }
+        } else {
+            if(size.equalsIgnoreCase("small")){
+                return new BigDecimal("2.00");
+            } else if(size.equalsIgnoreCase("medium")){
+                return new BigDecimal("2.50");
+            } else{
+                return new BigDecimal("3.00");
+            }
         }
     }
 
