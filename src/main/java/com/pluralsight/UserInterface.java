@@ -167,7 +167,49 @@ public class UserInterface {
     }
 
     public static void displayAddSideMenu(){
+        boolean condition = true;
+        String sideType = "";
 
+        while(condition){
+            System.out.println("What type of side would you like?");
+            System.out.println("1) Regular Fries");
+            System.out.println("2) Curly Fries");
+            System.out.println("3) Tater Tots");
+            System.out.println("4) Onion Rings");
+            System.out.println("5) Pub Chips");
+            System.out.print("Your choice: ");
+
+            String choice = scan.nextLine();
+
+            switch(choice){
+                case "1":
+                    sideType = "Regular Fries";
+                    condition = false;
+                    break;
+                case "2":
+                    sideType = "Curly Fries";
+                    condition = false;
+                    break;
+                case "3":
+                    sideType = "Tater Tots";
+                    condition = false;
+                    break;
+                case "4":
+                    sideType = "Onion Rings";
+                    condition = false;
+                    break;
+                case "5":
+                    sideType = "Pub Chips";
+                    condition = false;
+                    break;
+                default:
+                    System.out.println("Invalid choice, please try again.");
+                    break;
+            }
+        }
+
+        Side newSide = new Side(sideType);
+        newOrder.addItem(newSide);
     }
 
     public static void displayCheckoutMenu(){
