@@ -39,7 +39,7 @@ public class Order {
 
     @Override
     public String toString() {
-        return "Current Order: " +
+        return "Order: " +
                 items;
     }
 }

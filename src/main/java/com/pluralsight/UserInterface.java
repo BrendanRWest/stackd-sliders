@@ -63,6 +63,7 @@ public class UserInterface {
                     break;
                 case "4":
                     displayCheckoutMenu();
+                    condition = false;
                     break;
                 case "0":
                     condition = false;
@@ -88,6 +89,7 @@ public class UserInterface {
         newBurger.setWellDone(wellDoneInput());
 
         newOrder.addItem(newBurger);
+        System.out.println("\nYour burger has been added to your order!");
     }
 
     public static void displayAddDrinkMenu(){
@@ -213,7 +215,36 @@ public class UserInterface {
     }
 
     public static void displayCheckoutMenu(){
+        boolean condition = true;
 
+        while(condition){
+            System.out.println("Your order is ready to be checked out");
+            System.out.println("1) Confirm");
+            System.out.println("0) Cancel");
+            System.out.print("Your choice: ");
+
+            String choice = scan.nextLine();
+
+            switch (choice){
+                case "1":
+                    System.out.println("\nYou have successfully ordered:\n");
+                    System.out.println(newOrder);
+                    System.out.println("\nPrice: ");
+                    System.out.println(newOrder.getTotal());
+                    ReceiptManager.createReceipt(newOrder);
+                    newOrder = null;
+
+                    condition = false;
+                    break;
+                case "0":
+                    newOrder = null;
+                    condition = false;
+                    break;
+                default:
+                    System.out.println("Invalid input, please try again.");
+                    break;
+            }
+        }
     }
 
     public static Topping proteinInput(){
