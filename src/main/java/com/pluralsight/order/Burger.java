@@ -38,12 +38,25 @@ public class Burger implements Item{
     }
 
     public void addTopping(Topping topping){
-
+        toppings.add(topping);
     }
 
     @Override
     public BigDecimal getPrice() {
-        return null;
+        BigDecimal total = BigDecimal.ZERO;
+
+        if(numOfSliders == 1){
+            total = new BigDecimal("4.50");
+        } else if(numOfSliders == 2){
+            total = new BigDecimal("7.50");
+        } else if(numOfSliders == 3){
+            total = new BigDecimal("9.50");
+        }
+
+        for (Topping topping : toppings) {
+            total = total.add(topping.getPrice(numOfSliders));
+        }
+        return total;
     }
 
     @Override
