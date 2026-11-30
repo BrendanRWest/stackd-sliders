@@ -75,83 +75,14 @@ public class UserInterface {
     }
 
     public static void displayAddBurgerMenu(){
-        String bunType = "";
-        int numOfSliders = 0;
-        boolean condition = true;
-        boolean condition2 = true;
 
-        while(condition){
-            System.out.println("Please select your bun type");
-            System.out.println("1) Kaiser");
-            System.out.println("2) Sesame");
-            System.out.println("3) Potato");
-            System.out.println("4) Texas Toast");
-            System.out.println("5) Pretzel (+$0.65)");
-            System.out.println("6) Gluten Free (+$1.00)");
-            System.out.print("Your Choice: ");
+        String bunType = bunType();
+        int numOfSliders = numOfSlidersInput();
 
-            String choice = scan.nextLine();
-            switch (choice){
-                case "1":
-                    bunType = "Kaiser";
-                    condition = false;
-                    break;
-                case "2":
-                    bunType = "Sesame";
-                    condition = false;
-                    break;
-                case "3":
-                    bunType = "Potato";
-                    condition = false;
-                    break;
-                case "4":
-                    bunType = "Texas Toast";
-                    condition = false;
-                    break;
-                case "5":
-                    bunType = "Pretzel";
-                    condition = false;
-                    break;
-                case "6":
-                    bunType = "Gluten Free";
-                    condition = false;
-                    break;
-                default:
-                    System.out.println("Invalid input, please try again.");
-                    break;
-            }
-        }
-        while(condition2){
-            System.out.println("How many sliders would you like? (1 / 2 / 3)");
-            System.out.println("1) One slider");
-            System.out.println("2) Two sliders");
-            System.out.println("3) Three sliders");
-            System.out.print("Your choice: ");
-
-            String choice2 = scan.nextLine();
-
-            switch(choice2){
-                case "1":
-                    numOfSliders = 1;
-                    condition2 = false;
-                    break;
-                case "2":
-                    numOfSliders = 2;
-                    condition2 = false;
-                    break;
-                case "3":
-                    numOfSliders = 3;
-                    condition2 = false;
-                    break;
-                default:
-                    System.out.println("Invalid input, please try again.");
-                    break;
-            }
-        }
         Burger newBurger = new Burger(numOfSliders, bunType);
 
-        newBurger.addTopping(proteinInput());
-
+        addProtein(newBurger);
+        addCheese(newBurger);
     }
 
     public static void displayAddDrinkMenu(){
@@ -227,33 +158,33 @@ public class UserInterface {
             System.out.println("2) Cheddar");
             System.out.println("3) Pepperjack");
             System.out.println("4) Provolone");
-            System.out.println("5) Blue Cheese");
+            System.out.println("5) Gouda");
             System.out.print("Your choice: ");
 
             String choice3 = scan.nextLine();
             switch(choice3){
                 case "1":
-                    cheeseInput = "Beef";
+                    cheeseInput = "American";
                     cheeseExtra = extraInput();
                     condition = false;
                     break;
                 case "2":
-                    cheeseInput = "Turkey";
+                    cheeseInput = "Cheddar";
                     cheeseExtra = extraInput();
                     condition = false;
                     break;
                 case "3":
-                    cheeseInput = "Grilled Chicken";
+                    cheeseInput = "Pepperjack";
                     cheeseExtra = extraInput();
                     condition = false;
                     break;
                 case "4":
-                    cheeseInput = "Impossible";
+                    cheeseInput = "Provolone";
                     cheeseExtra = extraInput();
                     condition = false;
                     break;
                 case "5":
-                    cheeseInput = "Veggie";
+                    cheeseInput = "Gouda";
                     cheeseExtra = extraInput();
                     condition = false;
                     break;
@@ -262,7 +193,7 @@ public class UserInterface {
                     break;
             }
         }
-        Topping newTopping = new Protein(proteinInput, proteinExtra);
+        Topping newTopping = new Cheese(cheeseInput, cheeseExtra);
         return newTopping;
     }
 
@@ -293,5 +224,207 @@ public class UserInterface {
             }
         }
         return extra;
+    }
+
+    public static String bunType(){
+
+        boolean condition = true;
+        String bunType = "";
+
+        while(condition){
+            System.out.println("Please select your bun type");
+            System.out.println("1) Kaiser");
+            System.out.println("2) Sesame");
+            System.out.println("3) Potato");
+            System.out.println("4) Texas Toast");
+            System.out.println("5) Pretzel");
+            System.out.println("6) Gluten Free");
+            System.out.print("Your Choice: ");
+
+            String choice = scan.nextLine();
+            switch (choice){
+                case "1":
+                    bunType = "Kaiser";
+                    condition = false;
+                    break;
+                case "2":
+                    bunType = "Sesame";
+                    condition = false;
+                    break;
+                case "3":
+                    bunType = "Potato";
+                    condition = false;
+                    break;
+                case "4":
+                    bunType = "Texas Toast";
+                    condition = false;
+                    break;
+                case "5":
+                    bunType = "Pretzel";
+                    condition = false;
+                    break;
+                case "6":
+                    bunType = "Gluten Free";
+                    condition = false;
+                    break;
+                default:
+                    System.out.println("Invalid input, please try again.");
+                    break;
+            }
+        }
+        return bunType;
+    }
+
+    private static int numOfSlidersInput(){
+        boolean condition = true;
+        int numOfSliders = 0;
+
+        while(condition){
+            System.out.println("How many sliders would you like? (1 / 2 / 3)");
+            System.out.println("1) One slider");
+            System.out.println("2) Two sliders");
+            System.out.println("3) Three sliders");
+            System.out.print("Your choice: ");
+
+            String choice2 = scan.nextLine();
+
+            switch(choice2){
+                case "1":
+                    numOfSliders = 1;
+                    condition = false;
+                    break;
+                case "2":
+                    numOfSliders = 2;
+                    condition = false;
+                    break;
+                case "3":
+                    numOfSliders = 3;
+                    condition = false;
+                    break;
+                default:
+                    System.out.println("Invalid input, please try again.");
+                    break;
+            }
+        }
+        return numOfSliders;
+    }
+
+    public static void addProtein(Burger burger){
+        burger.addTopping(proteinInput());
+
+        boolean condition = true;
+        while(condition){
+            System.out.println("Would you like to add another protein?");
+            System.out.println("1) Yes");
+            System.out.println("2) No");
+            System.out.print("Your choice: ");
+
+            String choice3 = scan.nextLine();
+            switch (choice3){
+                case "1":
+                    burger.addTopping(proteinInput());
+                    break;
+                case "2":
+                    condition = false;
+                    break;
+                default:
+                    System.out.println("Invalid input, please try again.");
+                    break;
+            }
+        }
+    }
+
+    private static void addCheese(Burger burger) {
+
+        boolean condition = true;
+        while (condition) {
+            System.out.println("Would you like to add cheese?");
+            System.out.println("1) Yes");
+            System.out.println("2) No");
+            System.out.print("Your choice: ");
+
+            String choice = scan.nextLine();
+
+            switch (choice) {
+                case "1":
+                    burger.addTopping(cheeseInput());
+                    break;
+                case "2":
+                    condition = false;
+                    break;
+                default:
+                    System.out.println("Invalid input, please try again.");
+                    break;
+            }
+        }
+    }
+
+    public static void addRegularTopping(Burger burger){
+        boolean condition = true;
+        String name;
+
+        while(condition){
+            System.out.println("Please select the topping you'd like to add");
+            System.out.println("1) Lettuce");
+            System.out.println("2) Tomato");
+            System.out.println("3) Onions");
+            System.out.println("4) Mushrooms");
+            System.out.println("5) Pickles");
+            System.out.println("6) Jalapenos");
+            System.out.println("7) Spinach");
+            System.out.println("8) Bell Peppers");
+            System.out.println("0) None");
+
+            String choice = scan.nextLine();
+
+            switch(choice){
+                case "1":
+                    name = "Lettuce";
+                    Topping regTopping = new RegularTopping(name);
+                    burger.addTopping(regTopping);
+                    break;
+                case "2":
+                    name = "Tomato";
+                    regTopping = new RegularTopping(name);
+                    burger.addTopping(regTopping);
+                    break;
+                case "3":
+                    name = "Onions";
+                    regTopping = new RegularTopping(name);
+                    burger.addTopping(regTopping);
+                    break;
+                case "4":
+                    name = "Mushrooms";
+                    regTopping = new RegularTopping(name);
+                    burger.addTopping(regTopping);
+                    break;
+                case "5":
+                    name = "Pickles";
+                    regTopping = new RegularTopping(name);
+                    burger.addTopping(regTopping);
+                    break;
+                case "6":
+                    name = "Jalapenos";
+                    regTopping = new RegularTopping(name);
+                    burger.addTopping(regTopping);
+                    break;
+                case "7":
+                    name = "Spinach";
+                    regTopping = new RegularTopping(name);
+                    burger.addTopping(regTopping);
+                    break;
+                case "8":
+                    name = "Bell Peppers";
+                    regTopping = new RegularTopping(name);
+                    burger.addTopping(regTopping);
+                    break;
+                case "0":
+                    condition = false;
+                    break;
+                default:
+                    System.out.println("Invalid input, please try again.");
+                    break;
+            }
+        }
     }
 }
