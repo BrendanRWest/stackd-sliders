@@ -1,0 +1,8 @@
+================================
+        STACK'D SLIDERS
+================================
+Date: 11/30/2026 18:26:32
+
+Order: [Drink{size='Medium', typeOfDrink='Soda'}]
+================================
+Thank you for getting Stack'd!

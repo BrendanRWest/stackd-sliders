@@ -16,12 +16,7 @@ public class Order {
     }
 
     public boolean isEmpty(){
-
-        if(items.isEmpty()){
-            return true;
-        } else {
-            return false;
-        }
+        return items.isEmpty();
     }
 
     public List<Item> getItems(){
@@ -39,7 +34,30 @@ public class Order {
 
     @Override
     public String toString() {
-        return "Order: " +
-                items;
+
+        StringBuilder orderSummary = new StringBuilder();
+
+        orderSummary.append("ORDER SUMMARY\n");
+        orderSummary.append("----------------------------------------\n");
+
+        int count = 1;
+
+        for (Item item : items) {
+
+            orderSummary.append(String.format("%02d | ", count));
+            orderSummary.append(item.toString());
+            orderSummary.append("\n");
+            orderSummary.append("----------------------------------------\n");
+
+            count++;
+        }
+
+        orderSummary.append(String.format(
+                "%-37s $%6.2f%n",
+                "TOTAL",
+                getTotal()
+        ));
+
+        return orderSummary.toString();
     }
 }

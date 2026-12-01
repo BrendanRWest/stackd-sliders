@@ -44,9 +44,8 @@ public class Drink implements Item{
 
     @Override
     public String toString() {
-        return "Drink{" +
-                "size='" + size + '\'' +
-                ", typeOfDrink='" + typeOfDrink + '\'' +
-                '}';
+        return String.format("%-32s $%6.2f",
+                size + " " + typeOfDrink,
+                getPrice());
     }
 }

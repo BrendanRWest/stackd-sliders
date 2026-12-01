@@ -61,11 +61,40 @@ public class Burger implements Item{
 
     @Override
     public String toString() {
-        return "Burger{" +
-                "numOfSliders=" + numOfSliders +
-                ", bunType='" + bunType + '\'' +
-                ", wellDone=" + wellDone +
-                ", toppings=" + toppings +
-                '}';
+        String burgerType = "";
+
+        switch (numOfSliders) {
+            case 1:
+                burgerType = "Single Slider";
+                break;
+            case 2:
+                burgerType = "Double Sliders";
+                break;
+            case 3:
+                burgerType = "Triple Sliders";
+                break;
+        }
+        List<String> proteins = new ArrayList<>();
+        List<String> cheeses = new ArrayList<>();
+        List<String> regularToppings = new ArrayList<>();
+        List<String> sauces = new ArrayList<>();
+
+        for (Topping topping : toppings) {
+            if (topping instanceof Protein) {
+                proteins.add(topping.toString());
+            } else if (topping instanceof Cheese) {
+                cheeses.add(topping.toString());
+            } else if (topping instanceof RegularTopping) {
+                regularToppings.add(topping.toString());
+            } else if (topping instanceof Sauce) {
+                sauces.add(topping.toString());
+            }
+        }
+        return String.format("%-32s $%6.2f%n" + "  Bun: %s%n" + "  Well Done: %s%n" + "  Protein: %s%n" +
+                        "  Cheese: %s%n" + "  Toppings: %s%n" + "  Sauces: %s", burgerType,
+                getPrice(), bunType, wellDone ? "Yes" : "No", String.join(", ", proteins),
+                String.join(", ", cheeses), String.join(", ", regularToppings),
+                String.join(", ", sauces)
+        );
     }
 }

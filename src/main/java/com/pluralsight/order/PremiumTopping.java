@@ -19,8 +19,10 @@ public abstract class PremiumTopping extends Topping{
 
     @Override
     public String toString() {
-        return "PremiumTopping{" +
-                "extra=" + extra +
-                '}';
+        String result = super.toString();
+        if (extra) {
+            result += " (Extra)";
+        }
+        return result;
     }
 }

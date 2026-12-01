@@ -21,8 +21,8 @@ public class Side implements Item{
 
     @Override
     public String toString() {
-        return "Side{" +
-                "sideType='" + sideType + '\'' +
-                '}';
+        return String.format("%-32s $%6.2f",
+                sideType,
+                getPrice());
     }
 }

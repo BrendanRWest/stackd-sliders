@@ -217,33 +217,38 @@ public class UserInterface {
     public static void displayCheckoutMenu(){
         boolean condition = true;
 
-        while(condition){
-            System.out.println("Your order is ready to be checked out");
-            System.out.println("1) Confirm");
-            System.out.println("0) Cancel");
-            System.out.print("Your choice: ");
+        if(!newOrder.isEmpty()){
+            while(condition){
+                System.out.println("Check out?");
+                System.out.println("1) Confirm");
+                System.out.println("0) Cancel");
+                System.out.print("Your choice: ");
 
-            String choice = scan.nextLine();
+                String choice = scan.nextLine();
 
-            switch (choice){
-                case "1":
-                    System.out.println("\nYou have successfully ordered:\n");
-                    System.out.println(newOrder);
-                    System.out.println("\nPrice: ");
-                    System.out.println(newOrder.getTotal());
-                    ReceiptManager.createReceipt(newOrder);
-                    newOrder = null;
+                switch (choice){
+                    case "1":
+                        System.out.println("\nYou have successfully ordered:\n");
+                        System.out.println(newOrder);
+                        System.out.println("\nPrice: ");
+                        System.out.println(newOrder.getTotal());
+                        ReceiptManager.createReceipt(newOrder);
+                        newOrder = null;
 
-                    condition = false;
-                    break;
-                case "0":
-                    newOrder = null;
-                    condition = false;
-                    break;
-                default:
-                    System.out.println("Invalid input, please try again.");
-                    break;
+                        condition = false;
+                        break;
+                    case "0":
+                        newOrder = null;
+                        condition = false;
+                        break;
+                    default:
+                        System.out.println("Invalid input, please try again.");
+                        break;
+                }
             }
+        } else {
+            System.out.println("Your order is empty. Please at least add" +
+                    " a drink or a side before checking out.");
         }
     }
 
