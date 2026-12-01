@@ -9,6 +9,7 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
@@ -16,6 +17,8 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.scene.control.TextArea;
+
+import java.awt.*;
 
 public class GraphicalUserInterface extends Application {
 
@@ -96,7 +99,6 @@ public class GraphicalUserInterface extends Application {
 
         VBox navigation = new VBox(15);
 
-        navigation.setAlignment(Pos.CENTER);
         navigation.setPadding(new Insets(20));
 
         navigation.getChildren().addAll(
@@ -202,13 +204,25 @@ public class GraphicalUserInterface extends Application {
 
         Label title = new Label("Build Your Burger");
 
-        Button shortStack = new Button("Single");
-        Button stack = new Button("Double");
-        Button bigStack = new Button("Triple");
+        Button single = new Button("Single");
+        Button aDouble = new Button("Double");
+        Button triple = new Button("Triple");
 
-        shortStack.setPrefSize(180, 100);
-        stack.setPrefSize(180, 100);
-        bigStack.setPrefSize(180, 100);
+        single.setOnAction(event -> {
+            bunMenu(1);
+        });
+
+        aDouble.setOnAction(event -> {
+            bunMenu(2);
+        });
+
+        triple.setOnAction(event -> {
+            bunMenu(3);
+        });
+
+        single.setPrefSize(180, 100);
+        aDouble.setPrefSize(180, 100);
+        triple.setPrefSize(180, 100);
 
         GridPane menu = new GridPane();
 
@@ -216,9 +230,9 @@ public class GraphicalUserInterface extends Application {
         menu.setVgap(20);
         menu.setAlignment(Pos.CENTER);
 
-        menu.add(shortStack, 0, 0);
-        menu.add(stack, 1, 0);
-        menu.add(bigStack, 0, 1);
+        menu.add(single, 0, 0);
+        menu.add(aDouble, 1, 0);
+        menu.add(triple, 0, 1);
 
         VBox content = new VBox(20);
 
@@ -295,6 +309,84 @@ public class GraphicalUserInterface extends Application {
     }
 
     private void proteinMenu(Burger newBurger){
+
+        Label title = new Label("Please select your protein");
+
+        CheckBox beef = new CheckBox("Beef");
+        CheckBox turkey = new CheckBox("Turkey");
+        CheckBox chicken = new CheckBox("Grilled Chicken");
+        CheckBox impossible = new CheckBox("Impossible");
+        CheckBox veggie = new CheckBox("Veggie");
+
+        Button next = new Button("Next");
+
+        CheckBox beefExtra = new CheckBox("Extra");
+        CheckBox turkeyExtra = new CheckBox("Extra");
+        CheckBox chickenExtra = new CheckBox("Extra");
+        CheckBox impossibleExtra = new CheckBox("Extra");
+        CheckBox veggieExtra = new CheckBox("Extra");
+
+        beefExtra.setDisable(true);
+        turkeyExtra.setDisable(true);
+        chickenExtra.setDisable(true);
+        impossibleExtra.setDisable(true);
+        veggieExtra.setDisable(true);
+
+        beef.setOnAction(event -> {
+            beefExtra.setDisable(false);
+        });
+
+        turkey.setOnAction(event -> {
+            turkeyExtra.setDisable(false);
+        });
+
+        chicken.setOnAction(event -> {
+            chickenExtra.setDisable(false);
+        });
+
+        impossible.setOnAction(event -> {
+            impossibleExtra.setDisable(false);
+        });
+
+        veggie.setOnAction(event -> {
+            veggieExtra.setDisable(false);
+        });
+
+
+        beef.setPrefWidth(120);
+        turkey.setPrefWidth(120);
+        chicken.setPrefWidth(120);
+        impossible.setPrefWidth(120);
+        veggie.setPrefWidth(120);
+
+        beefExtra.setPrefWidth(120);
+        turkeyExtra.setPrefWidth(120);
+        chickenExtra.setPrefWidth(120);
+        impossibleExtra.setPrefWidth(120);
+        veggieExtra.setPrefWidth(120);
+
+        GridPane options = new GridPane();
+        options.setAlignment(Pos.CENTER);
+        options.setVgap(10);
+
+        options.add(beef, 0, 0);
+        options.add(beefExtra, 1, 0);
+        options.add(turkey, 0, 1);
+        options.add(turkeyExtra, 1, 1);
+        options.add(chicken, 0, 2);
+        options.add(chickenExtra, 1, 2);
+        options.add(impossible, 0, 3);
+        options.add(impossibleExtra, 1, 3);
+        options.add(veggie, 0, 4);
+        options.add(veggieExtra, 1, 4);
+
+        VBox content = new VBox(10);
+        content.setAlignment(Pos.CENTER);
+        content.setPadding(new Insets(20));
+
+        content.getChildren().addAll(title, options, next);
+
+        orderLayout.setCenter(content);
 
     }
 
