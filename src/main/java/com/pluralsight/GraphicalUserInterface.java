@@ -233,6 +233,70 @@ public class GraphicalUserInterface extends Application {
         orderLayout.setCenter(content);
     }
 
+    private void bunMenu(int numOfSliders){
+
+        Label title = new Label("Please select your bun type");
+
+        Button kaiser = new Button("Kaiser");
+        Button sesame = new Button("Sesame");
+        Button potato = new Button("Potato");
+        Button pretzel = new Button("Pretzel");
+        Button glutenFree = new Button("Gluten Free");
+
+        kaiser.setPrefSize(180, 100);
+        sesame.setPrefSize(180, 100);
+        potato.setPrefSize(180, 100);
+        pretzel.setPrefSize(180, 100);
+        glutenFree.setPrefSize(180, 100);
+
+        kaiser.setOnAction(event -> {
+            Burger newBurger = new Burger(numOfSliders, "Kaiser");
+            proteinMenu(newBurger);
+        });
+
+        sesame.setOnAction(event -> {
+            Burger newBurger = new Burger(numOfSliders, "Sesame");
+            proteinMenu(newBurger);
+        });
+
+        potato.setOnAction(event -> {
+            Burger newBurger = new Burger(numOfSliders, "Potato");
+            proteinMenu(newBurger);
+        });
+
+        pretzel.setOnAction(event -> {
+            Burger newBurger = new Burger(numOfSliders, "Pretzel");
+            proteinMenu(newBurger);
+        });
+
+        glutenFree.setOnAction(event -> {
+            Burger newBurger = new Burger(numOfSliders, "Gluten Free");
+            proteinMenu(newBurger);
+        });
+
+        GridPane options = new GridPane();
+        options.setAlignment(Pos.CENTER);
+        options.setVgap(20);
+        options.setHgap(20);
+
+        options.add(kaiser, 0, 0);
+        options.add(sesame, 1, 0);
+        options.add(potato, 0, 1);
+        options.add(pretzel, 1, 1);
+        options.add(glutenFree, 0, 2);
+
+        VBox content = new VBox(20);
+        content.setAlignment(Pos.CENTER);
+        content.setPadding(new Insets(20));
+
+        content.getChildren().addAll(title, options);
+
+        orderLayout.setCenter(content);
+    }
+
+    private void proteinMenu(Burger newBurger){
+
+    }
 
     // Drinks
     private void showDrinkMenu() {
