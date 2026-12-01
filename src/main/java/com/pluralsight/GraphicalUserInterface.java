@@ -233,6 +233,7 @@ public class GraphicalUserInterface extends Application {
         orderLayout.setCenter(content);
     }
 
+
     // Drinks
     private void showDrinkMenu() {
 
@@ -243,6 +244,26 @@ public class GraphicalUserInterface extends Application {
         Button lemonade = new Button("Lemonade");
         Button beer = new Button("Beer");
         Button cocktail = new Button("Cocktail");
+
+        soda.setOnAction(event -> {
+            drinkSizeMenu("Soda");
+        });
+
+        icedTea.setOnAction(event -> {
+            drinkSizeMenu("Iced Tea");
+        });
+
+        lemonade.setOnAction(event -> {
+            drinkSizeMenu("Lemonade");
+        });
+
+        beer.setOnAction(event -> {
+            drinkSizeMenu("Beer");
+        });
+
+        cocktail.setOnAction(event -> {
+            drinkSizeMenu("Cocktail");
+        });
 
         soda.setPrefSize(180, 100);
         icedTea.setPrefSize(180, 100);
@@ -270,6 +291,62 @@ public class GraphicalUserInterface extends Application {
         content.getChildren().addAll(title, menu);
 
         orderLayout.setCenter(content);
+    }
+
+    private void drinkSizeMenu(String type){
+
+        Label title = new Label("Please select the size you want");
+
+        Button small = new Button("Small (12 oz)");
+        Button medium = new Button("Medium (16 oz)");
+        Button large = new Button("Large (24 oz)");
+
+        small.setOnAction(event -> {
+            Drink newDrink = new Drink("Small", type);
+            newOrder.addItem(newDrink);
+            updateCart();
+            showBurgerMenu();
+        });
+
+        medium.setOnAction(event -> {
+            Drink newDrink = new Drink("Medium", type);
+            newOrder.addItem(newDrink);
+            updateCart();
+            showBurgerMenu();
+        });
+
+        large.setOnAction(event -> {
+            Drink newDrink = new Drink("Large", type);
+            newOrder.addItem(newDrink);
+            updateCart();
+            showBurgerMenu();
+        });
+
+
+
+        small.setPrefSize(180, 100);
+        medium.setPrefSize(180, 100);
+        large.setPrefSize(180, 100);
+
+        GridPane options = new GridPane();
+        options.setHgap(20);
+        options.setVgap(20);
+        options.setAlignment(Pos.CENTER);
+
+        options.add(small, 0, 0);
+        options.add(medium, 1, 0);
+        options.add(large, 0, 1);
+
+        VBox content = new VBox(20);
+
+        content.setAlignment(Pos.CENTER);
+        content.setPadding(new Insets(20));
+
+        content.getChildren().addAll(title, options);
+
+        orderLayout.setCenter(content);
+
+
     }
 
     // Sides
