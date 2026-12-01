@@ -1,62 +1,294 @@
+
 package com.pluralsight;
 
 import com.pluralsight.order.Order;
+
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 public class GraphicalUserInterface extends Application {
 
+    private Stage stage;
+    private Order newOrder;
+    private BorderPane orderLayout;
+    private Label cartTotal;
+
     @Override
     public void start(Stage stage) {
 
-        Label welcomeLabel =
-                new Label("Welcome to Stack'd Sliders!");
+        this.stage = stage;
+        stage.setTitle("Stack'd Sliders");
 
-        Label orderLabel = new Label("Place an order:");
+        showHomeScreen();
+        stage.show();
+    }
+
+    // Home screen
+    private void showHomeScreen() {
+
+        Label title = new Label("Welcome to Stack'd Sliders!");
 
         Button newOrderButton = new Button("New Order");
         Button exitButton = new Button("Exit");
-        Button viewMenu = new Button("Menu");
 
-        VBox root = new VBox(30);
+        VBox root = new VBox(20);
 
         root.setAlignment(Pos.CENTER);
         root.setPadding(new Insets(30));
 
         root.getChildren().addAll(
-                welcomeLabel,
-                orderLabel,
+                title,
                 newOrderButton,
-                exitButton,
-                viewMenu
+                exitButton
         );
 
         newOrderButton.setOnAction(event -> {
-            welcomeLabel.setText("Your new order has started!");
-            Order order = new Order();
+            newOrder = new Order();
+            showOrderScreen();
         });
 
         exitButton.setOnAction(event -> {
             stage.close();
         });
 
-        viewMenu.setOnAction(event -> {
-            welcomeLabel.setText("What would you like?");
-        });
-
         Scene scene = new Scene(root, 1200, 800);
-
-        stage.setTitle("Stack'd Sliders");
         stage.setScene(scene);
-        stage.show();
     }
 
+    // Order Screen
+    private void showOrderScreen() {
+
+        orderLayout = new BorderPane();
+        orderLayout.setPadding(new Insets(20));
+
+        // Header
+        Label title = new Label("STACK'D SLIDERS");
+
+        HBox header = new HBox(20);
+
+        header.setAlignment(Pos.CENTER);
+        header.setPadding(new Insets(20));
+
+        header.getChildren().add(title);
+        orderLayout.setTop(header);
+
+
+        // Navigation
+
+        Button burgersButton = new Button("Burgers");
+        Button drinksButton = new Button("Drinks");
+        Button sidesButton = new Button("Sides");
+
+        burgersButton.setPrefWidth(150);
+        drinksButton.setPrefWidth(150);
+        sidesButton.setPrefWidth(150);
+
+        VBox navigation = new VBox(15);
+
+        navigation.setPadding(new Insets(20));
+
+        navigation.getChildren().addAll(
+                burgersButton,
+                drinksButton,
+                sidesButton
+        );
+
+        orderLayout.setLeft(navigation);
+
+
+        // Cart
+
+        Label cartTitle = new Label("Your Order");
+
+        cartTotal = new Label("Total: $0.00");
+
+        Button checkoutButton = new Button("Checkout");
+
+        checkoutButton.setDisable(true);
+
+        VBox cart = new VBox(15);
+
+        cart.setPadding(new Insets(20));
+        cart.setPrefWidth(250);
+
+        cart.getChildren().addAll(
+                cartTitle,
+                cartTotal,
+                checkoutButton
+        );
+
+        orderLayout.setRight(cart);
+
+
+        // Footer
+
+        Button cancelButton = new Button("Cancel Order");
+
+        HBox footer = new HBox(15);
+
+        footer.setAlignment(Pos.CENTER_LEFT);
+        footer.setPadding(new Insets(20));
+
+        footer.getChildren().add(cancelButton);
+
+        orderLayout.setBottom(footer);
+
+        burgersButton.setOnAction(event -> {
+            showBurgerMenu();
+        });
+
+        drinksButton.setOnAction(event -> {
+            showDrinkMenu();
+        });
+
+        sidesButton.setOnAction(event -> {
+            showSideMenu();
+        });
+
+        cancelButton.setOnAction(event -> {
+            newOrder = null;
+            showHomeScreen();
+        });
+
+        showBurgerMenu();
+
+        Scene scene = new Scene(orderLayout, 1200, 800);
+
+        stage.setScene(scene);
+    }
+
+    // Burgers
+    private void showBurgerMenu() {
+
+        Label title = new Label("Build Your Burger");
+
+        Button shortStack = new Button("Single");
+        Button stack = new Button("Double");
+        Button bigStack = new Button("Triple");
+
+        shortStack.setPrefSize(180, 100);
+        stack.setPrefSize(180, 100);
+        bigStack.setPrefSize(180, 100);
+
+        GridPane menu = new GridPane();
+
+        menu.setHgap(20);
+        menu.setVgap(20);
+        menu.setAlignment(Pos.CENTER);
+
+        menu.add(shortStack, 0, 0);
+        menu.add(stack, 1, 0);
+        menu.add(bigStack, 0, 1);
+
+        VBox content = new VBox(20);
+
+        content.setAlignment(Pos.CENTER);
+        content.setPadding(new Insets(20));
+
+        content.getChildren().addAll(
+                title,
+                menu
+        );
+
+        orderLayout.setCenter(content);
+    }
+
+    // Drinks
+    private void showDrinkMenu() {
+
+        Label title = new Label("Choose Your Drink");
+
+        Button soda = new Button("Soda");
+        Button icedTea = new Button("Iced Tea");
+        Button lemonade = new Button("Lemonade");
+        Button beer = new Button("Beer");
+        Button cocktail = new Button("Cocktail");
+
+        soda.setPrefSize(180, 100);
+        icedTea.setPrefSize(180, 100);
+        lemonade.setPrefSize(180, 100);
+        beer.setPrefSize(180, 100);
+        cocktail.setPrefSize(180, 100);
+
+        GridPane menu = new GridPane();
+
+        menu.setHgap(20);
+        menu.setVgap(20);
+        menu.setAlignment(Pos.CENTER);
+
+        menu.add(soda, 0, 0);
+        menu.add(icedTea, 1, 0);
+        menu.add(lemonade, 0, 1);
+        menu.add(beer, 1, 1);
+        menu.add(cocktail, 0, 2);
+
+        VBox content = new VBox(20);
+
+        content.setAlignment(Pos.CENTER);
+        content.setPadding(new Insets(20));
+
+        content.getChildren().addAll(title, menu);
+
+        orderLayout.setCenter(content);
+    }
+
+    // Sides
+    private void showSideMenu() {
+
+        Label title = new Label("Choose Your Side");
+
+        Button regFries = new Button("Regular Fries");
+        Button curlyFries = new Button("Curly Fries");
+        Button taterTots = new Button("Tater Tots");
+        Button onionRings = new Button("Onion Rings");
+        Button pubChips = new Button("Pub Chips");
+
+        regFries.setPrefSize(180, 100);
+        curlyFries.setPrefSize(180, 100);
+        taterTots.setPrefSize(180, 100);
+        onionRings.setPrefSize(180, 100);
+        pubChips.setPrefSize(180, 100);
+
+        GridPane menu = new GridPane();
+
+        menu.setHgap(20);
+        menu.setVgap(20);
+        menu.setAlignment(Pos.CENTER);
+
+        menu.add(regFries, 0, 0);
+        menu.add(curlyFries, 1, 0);
+        menu.add(taterTots, 0, 1);
+        menu.add(onionRings, 1, 1);
+        menu.add(pubChips, 0, 2);
+
+        VBox content = new VBox(20);
+
+        content.setAlignment(Pos.CENTER);
+        content.setPadding(new Insets(20));
+
+        content.getChildren().addAll(title, menu);
+
+        orderLayout.setCenter(content);
+    }
+
+    // Update cart
+    private void updateCart() {
+
+        cartTotal.setText(
+                String.format("Total: $%.2f", newOrder.getTotal())
+        );
+    }
+
+    // Main
     public static void main(String[] args) {
         launch(args);
     }
