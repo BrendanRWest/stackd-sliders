@@ -3,6 +3,7 @@ package com.pluralsight;
 
 import com.pluralsight.order.Order;
 
+import com.pluralsight.order.*;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -257,6 +258,41 @@ public class GraphicalUserInterface extends Application {
         taterTots.setPrefSize(180, 100);
         onionRings.setPrefSize(180, 100);
         pubChips.setPrefSize(180, 100);
+
+        regFries.setOnAction(event -> {
+            Side newSide = new Side("Regular Fries");
+            newOrder.addItem(newSide);
+            updateCart();
+            showBurgerMenu();
+        });
+
+        curlyFries.setOnAction(event -> {
+            Side newSide = new Side("Curly Fries");
+            newOrder.addItem(newSide);
+            updateCart();
+            showBurgerMenu();
+        });
+
+        taterTots.setOnAction(event -> {
+            Side newSide = new Side("Tater Tots");
+            newOrder.addItem(newSide);
+            updateCart();
+            showBurgerMenu();
+        });
+
+        onionRings.setOnAction(event -> {
+            Side newSide = new Side("Onion Rings");
+            newOrder.addItem(newSide);
+            updateCart();
+            showBurgerMenu();
+        });
+
+        pubChips.setOnAction(event -> {
+            Side newSide = new Side("Pub Chips");
+            newOrder.addItem(newSide);
+            updateCart();
+            showBurgerMenu();
+        });
 
         GridPane menu = new GridPane();
 
