@@ -15,6 +15,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import javafx.scene.control.TextArea;
 
 public class GraphicalUserInterface extends Application {
 
@@ -95,6 +96,7 @@ public class GraphicalUserInterface extends Application {
 
         VBox navigation = new VBox(15);
 
+        navigation.setAlignment(Pos.CENTER);
         navigation.setPadding(new Insets(20));
 
         navigation.getChildren().addAll(
@@ -114,7 +116,9 @@ public class GraphicalUserInterface extends Application {
 
         Button checkoutButton = new Button("Checkout");
 
-        checkoutButton.setDisable(true);
+        checkoutButton.setOnAction(event -> {
+            checkoutMenu();
+        });
 
         VBox cart = new VBox(15);
 
@@ -165,6 +169,32 @@ public class GraphicalUserInterface extends Application {
         Scene scene = new Scene(orderLayout, 1200, 800);
 
         stage.setScene(scene);
+    }
+
+    private void checkoutMenu(){
+
+        Label title = new Label("Your Receipt");
+
+        TextArea orderSummary = new TextArea();
+        orderSummary.setEditable(false);
+        orderSummary.setText(newOrder.toString());
+
+        GridPane order = new GridPane();
+
+        order.setHgap(20);
+        order.setVgap(20);
+        order.setAlignment(Pos.CENTER);
+
+        order.add(orderSummary, 0, 0);
+
+        VBox content = new VBox(20);
+
+        content.setAlignment(Pos.CENTER);
+        content.setPadding(new Insets(20));
+
+        content.getChildren().addAll(title, order);
+
+        orderLayout.setCenter(content);
     }
 
     // Burgers
