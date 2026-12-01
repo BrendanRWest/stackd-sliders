@@ -1,5 +1,6 @@
 package com.pluralsight;
 
+import com.pluralsight.order.Order;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -17,29 +18,39 @@ public class GraphicalUserInterface extends Application {
         Label welcomeLabel =
                 new Label("Welcome to Stack'd Sliders!");
 
+        Label orderLabel = new Label("Place an order:");
+
         Button newOrderButton = new Button("New Order");
         Button exitButton = new Button("Exit");
+        Button viewMenu = new Button("Menu");
 
-        VBox root = new VBox(15);
+        VBox root = new VBox(30);
 
         root.setAlignment(Pos.CENTER);
         root.setPadding(new Insets(30));
 
         root.getChildren().addAll(
                 welcomeLabel,
+                orderLabel,
                 newOrderButton,
-                exitButton
+                exitButton,
+                viewMenu
         );
 
         newOrderButton.setOnAction(event -> {
             welcomeLabel.setText("Your new order has started!");
+            Order order = new Order();
         });
 
         exitButton.setOnAction(event -> {
             stage.close();
         });
 
-        Scene scene = new Scene(root, 1000, 700);
+        viewMenu.setOnAction(event -> {
+            welcomeLabel.setText("What would you like?");
+        });
+
+        Scene scene = new Scene(root, 1200, 800);
 
         stage.setTitle("Stack'd Sliders");
         stage.setScene(scene);
