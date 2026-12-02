@@ -42,6 +42,8 @@ public class GraphicalUserInterface extends Application {
 
         Label title = new Label("Welcome to Stack'd Sliders!");
 
+        title.getStyleClass().add("brand-title");
+
         Button newOrderButton = new Button("New Order");
         Button exitButton = new Button("Exit");
 
@@ -82,6 +84,7 @@ public class GraphicalUserInterface extends Application {
 
         // Header
         Label title = new Label("STACK'D SLIDERS");
+        title.getStyleClass().add("brand-title");
 
         HBox header = new HBox(20);
 
@@ -171,6 +174,11 @@ public class GraphicalUserInterface extends Application {
             showHomeScreen();
         });
 
+        header.getStyleClass().add("header");
+        navigation.getStyleClass().add("navigation");
+        cart.getStyleClass().add("cart");
+        footer.getStyleClass().add("footer");
+
         showBurgerMenu();
 
         Scene scene = new Scene(orderLayout, 1200, 800);
@@ -185,6 +193,7 @@ public class GraphicalUserInterface extends Application {
     private void checkoutMenu(){
 
         Label title = new Label("Your Receipt");
+        title.getStyleClass().add("title");
 
         TextArea orderSummary = new TextArea();
         orderSummary.setEditable(false);
@@ -212,6 +221,8 @@ public class GraphicalUserInterface extends Application {
     private void showBurgerMenu() {
 
         Label title = new Label("Build Your Burger");
+        title.getStyleClass().add("title");
+
         Label burgerPrice = new Label("Burger Price: $0.00");
 
         Button single = new Button("Single");
@@ -259,6 +270,8 @@ public class GraphicalUserInterface extends Application {
     private void bunMenu(int numOfSliders){
 
         Label title = new Label("Please select your bun type");
+        title.getStyleClass().add("title");
+
         Label burgerPrice = new Label("");
 
         if(numOfSliders == 1){
@@ -329,6 +342,8 @@ public class GraphicalUserInterface extends Application {
     private void proteinMenu(Burger newBurger){
 
         Label title = new Label("Please select your protein");
+        title.getStyleClass().add("title");
+
         Label burgerPrice = new Label("Burger Price: " +
                 "$" + newBurger.getPrice().setScale(2));
 
@@ -477,6 +492,8 @@ public class GraphicalUserInterface extends Application {
 
     private void cheeseMenu(Burger newBurger){
         Label title = new Label("Would you like cheese?");
+        title.getStyleClass().add("title");
+
         Label burgerPrice = new Label("Burger Price: " +
                 "$" + newBurger.getPrice().setScale(2));
 
@@ -623,6 +640,8 @@ public class GraphicalUserInterface extends Application {
 
         private void regularToppingMenu(Burger newBurger){
             Label title = new Label("Please select your toppings");
+            title.getStyleClass().add("title");
+
             Label burgerPrice = new Label("Burger Price: " +
                     "$" + newBurger.getPrice().setScale(2));
 
@@ -708,6 +727,8 @@ public class GraphicalUserInterface extends Application {
 
         private void sauceMenu(Burger newBurger){
             Label title = new Label("Please select your sauces");
+            title.getStyleClass().add("title");
+
             Label burgerPrice = new Label("Burger Price: " +
                     "$" + newBurger.getPrice().setScale(2));
 
@@ -779,6 +800,8 @@ public class GraphicalUserInterface extends Application {
 
         private void wellDoneMenu(Burger newBurger){
             Label title = new Label("Would you like your burger well done?");
+            title.getStyleClass().add("title");
+
             Label burgerPrice = new Label("Burger Price: " +
                     "$" + newBurger.getPrice().setScale(2));
 
@@ -809,6 +832,7 @@ public class GraphicalUserInterface extends Application {
 
         private void confirmScreen(Burger newBurger){
             Label title = new Label("Your burger");
+            title.getStyleClass().add("title");
 
             TextArea burger = new TextArea(newBurger.toString());
             burger.setEditable(false);
@@ -842,6 +866,7 @@ public class GraphicalUserInterface extends Application {
     private void showDrinkMenu() {
 
         Label title = new Label("Choose Your Drink");
+        title.getStyleClass().add("title");
 
         Button soda = new Button("Soda");
         Button icedTea = new Button("Iced Tea");
@@ -900,6 +925,7 @@ public class GraphicalUserInterface extends Application {
     private void drinkSizeMenu(String type){
 
         Label title = new Label("Please select the size you want");
+        title.getStyleClass().add("title");
 
         Button small = new Button("Small (12 oz)");
         Button medium = new Button("Medium (16 oz)");
@@ -957,6 +983,7 @@ public class GraphicalUserInterface extends Application {
     private void showSideMenu() {
 
         Label title = new Label("Choose Your Side");
+        title.getStyleClass().add("title");
 
         Button regFries = new Button("Regular Fries");
         Button curlyFries = new Button("Curly Fries");

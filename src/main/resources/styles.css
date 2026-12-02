@@ -5,6 +5,16 @@
     -fx-font-size: 15px;
 }
 
+.brand-title {
+    -fx-font-size: 42px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.title {
+    -fx-font-size: 32px;
+}
+
 .label {
     -fx-text-fill: #242424;
 }
@@ -17,6 +27,27 @@
     -fx-font-weight: bold;
     -fx-padding: 12px 24px;
     -fx-cursor: hand;
+}
+
+.header {
+    -fx-background-color: #242424;
+    -fx-background-radius: 10px;
+}
+
+.navigation {
+    -fx-background-color: #E8E0D3;
+    -fx-background-radius: 10px;
+}
+
+.cart {
+    -fx-background-color: white;
+    -fx-background-radius: 10px;
+    -fx-border-color: #DED8CE;
+    -fx-border-radius: 10px;
+}
+
+.footer {
+    -fx-background-color: transparent;
 }
 
 .button:hover {
