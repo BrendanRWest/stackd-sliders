@@ -203,6 +203,7 @@ public class GraphicalUserInterface extends Application {
     private void showBurgerMenu() {
 
         Label title = new Label("Build Your Burger");
+        Label burgerPrice = new Label("Burger Price: $0.00");
 
         Button single = new Button("Single");
         Button aDouble = new Button("Double");
@@ -240,8 +241,7 @@ public class GraphicalUserInterface extends Application {
         content.setPadding(new Insets(20));
 
         content.getChildren().addAll(
-                title,
-                menu
+                title, menu,burgerPrice
         );
 
         orderLayout.setCenter(content);
@@ -250,6 +250,15 @@ public class GraphicalUserInterface extends Application {
     private void bunMenu(int numOfSliders){
 
         Label title = new Label("Please select your bun type");
+        Label burgerPrice = new Label("");
+
+        if(numOfSliders == 1){
+            burgerPrice.setText("Burger Price: $4.50");
+        } else if(numOfSliders == 2){
+            burgerPrice.setText("Burger Price: $7.50");
+        } else {
+            burgerPrice.setText("Burger Price: $9.50");
+        }
 
         Button kaiser = new Button("Kaiser");
         Button sesame = new Button("Sesame");
@@ -303,7 +312,7 @@ public class GraphicalUserInterface extends Application {
         content.setAlignment(Pos.CENTER);
         content.setPadding(new Insets(20));
 
-        content.getChildren().addAll(title, options);
+        content.getChildren().addAll(title, options, burgerPrice);
 
         orderLayout.setCenter(content);
     }
@@ -311,6 +320,8 @@ public class GraphicalUserInterface extends Application {
     private void proteinMenu(Burger newBurger){
 
         Label title = new Label("Please select your protein");
+        Label burgerPrice = new Label("Burger Price: " +
+                "$" + newBurger.getPrice().setScale(2));
 
         CheckBox beef = new CheckBox("Beef");
         CheckBox turkey = new CheckBox("Turkey");
@@ -394,24 +405,24 @@ public class GraphicalUserInterface extends Application {
 
         next.setOnAction(event -> {
             if(beef.isSelected()){
-                Topping newTopping = new Protein("Beef", beefExtra.isSelected());
-                newBurger.addTopping(newTopping);
+                Topping newProtein = new Protein("Beef", beefExtra.isSelected());
+                newBurger.addTopping(newProtein);
             }
             if(turkey.isSelected()){
-                Topping newTopping = new Protein("Turkey", turkeyExtra.isSelected());
-                newBurger.addTopping(newTopping);
+                Topping newProtein = new Protein("Turkey", turkeyExtra.isSelected());
+                newBurger.addTopping(newProtein);
             }
             if(chicken.isSelected()){
-                Topping newTopping = new Protein("Chicken Breast", chickenExtra.isSelected());
-                newBurger.addTopping(newTopping);
+                Topping newProtein = new Protein("Chicken Breast", chickenExtra.isSelected());
+                newBurger.addTopping(newProtein);
             }
             if(impossible.isSelected()){
-                Topping newTopping = new Protein("Impossible", impossibleExtra.isSelected());
-                newBurger.addTopping(newTopping);
+                Topping newProtein = new Protein("Impossible", impossibleExtra.isSelected());
+                newBurger.addTopping(newProtein);
             }
             if(veggie.isSelected()){
-                Topping newTopping = new Protein("Veggie", veggieExtra.isSelected());
-                newBurger.addTopping(newTopping);
+                Topping newProtein = new Protein("Veggie", veggieExtra.isSelected());
+                newBurger.addTopping(newProtein);
             }
             cheeseMenu(newBurger);
 
@@ -448,7 +459,7 @@ public class GraphicalUserInterface extends Application {
         content.setAlignment(Pos.CENTER);
         content.setPadding(new Insets(20));
 
-        content.getChildren().addAll(title, options, next);
+        content.getChildren().addAll(title, options, next, burgerPrice);
 
         orderLayout.setCenter(content);
 
@@ -457,147 +468,366 @@ public class GraphicalUserInterface extends Application {
 
     private void cheeseMenu(Burger newBurger){
         Label title = new Label("Would you like cheese?");
+        Label burgerPrice = new Label("Burger Price: " +
+                "$" + newBurger.getPrice().setScale(2));
 
         CheckBox american = new CheckBox("American");
-        CheckBox cheddar = new CheckBox("");
-        CheckBox pepperjack = new CheckBox("Grilled Chicken");
-        CheckBox provolone = new CheckBox("Impossible");
-        CheckBox gouda = new CheckBox("Veggie");
+        CheckBox cheddar = new CheckBox("Cheddar");
+        CheckBox pepperjack = new CheckBox("Pepperjack");
+        CheckBox provolone = new CheckBox("Provolone");
+        CheckBox gouda = new CheckBox("Gouda");
 
         Button next = new Button("Next");
 
-        CheckBox beefExtra = new CheckBox("Extra");
-        CheckBox turkeyExtra = new CheckBox("Extra");
-        CheckBox chickenExtra = new CheckBox("Extra");
-        CheckBox impossibleExtra = new CheckBox("Extra");
-        CheckBox veggieExtra = new CheckBox("Extra");
+        CheckBox americanExtra = new CheckBox("Extra");
+        CheckBox cheddarExtra = new CheckBox("Extra");
+        CheckBox pepperjackExtra = new CheckBox("Extra");
+        CheckBox provoloneExtra = new CheckBox("Extra");
+        CheckBox goudaExtra = new CheckBox("Extra");
 
-        beefExtra.setDisable(true);
-        turkeyExtra.setDisable(true);
-        chickenExtra.setDisable(true);
-        impossibleExtra.setDisable(true);
-        veggieExtra.setDisable(true);
+        americanExtra.setDisable(true);
+        cheddarExtra.setDisable(true);
+        pepperjackExtra.setDisable(true);
+        provoloneExtra.setDisable(true);
+        goudaExtra.setDisable(true);
 
-        beef.setOnAction(event -> {
-            if(beef.isSelected()){
-                beefExtra.setDisable(false);
-                beefExtra.setSelected(false);
+        american.setOnAction(event -> {
+            if(american.isSelected()){
+                americanExtra.setDisable(false);
+                americanExtra.setSelected(false);
             }
 
-            if(!beef.isSelected()){
-                beefExtra.setDisable(true);
-                beefExtra.setSelected(false);
-            }
-        });
-
-        turkey.setOnAction(event -> {
-            if(turkey.isSelected()){
-                turkeyExtra.setDisable(false);
-                turkeyExtra.setSelected(false);
-            }
-
-            if(!turkey.isSelected()){
-                turkeyExtra.setDisable(true);
-                turkeyExtra.setSelected(false);
+            if(!american.isSelected()){
+                americanExtra.setDisable(true);
+                americanExtra.setSelected(false);
             }
         });
 
-        chicken.setOnAction(event -> {
-            if(chicken.isSelected()){
-                chickenExtra.setDisable(false);
-                chickenExtra.setSelected(false);
+        cheddar.setOnAction(event -> {
+            if(cheddar.isSelected()){
+                cheddarExtra.setDisable(false);
+                cheddarExtra.setSelected(false);
             }
 
-            if(!chicken.isSelected()){
-                chickenExtra.setDisable(true);
-                chickenExtra.setSelected(false);
-            }
-        });
-
-        impossible.setOnAction(event -> {
-            if(impossible.isSelected()){
-                impossibleExtra.setDisable(false);
-                impossibleExtra.setSelected(false);
-            }
-
-            if(!impossible.isSelected()){
-                impossibleExtra.setDisable(true);
-                impossibleExtra.setSelected(false);
+            if(!cheddar.isSelected()){
+                cheddarExtra.setDisable(true);
+                cheddarExtra.setSelected(false);
             }
         });
 
-        veggie.setOnAction(event -> {
-            if(veggie.isSelected()){
-                veggieExtra.setDisable(false);
-                veggieExtra.setSelected(false);
+        pepperjack.setOnAction(event -> {
+            if(pepperjack.isSelected()){
+                pepperjackExtra.setDisable(false);
+                pepperjackExtra.setSelected(false);
             }
 
-            if(!veggie.isSelected()){
-                veggieExtra.setDisable(true);
-                veggieExtra.setSelected(false);
+            if(!pepperjack.isSelected()){
+                pepperjackExtra.setDisable(true);
+                pepperjackExtra.setSelected(false);
+            }
+        });
+
+        provolone.setOnAction(event -> {
+            if(provolone.isSelected()){
+                provoloneExtra.setDisable(false);
+                provoloneExtra.setSelected(false);
+            }
+
+            if(!provolone.isSelected()){
+                provoloneExtra.setDisable(true);
+                provoloneExtra.setSelected(false);
+            }
+        });
+
+        gouda.setOnAction(event -> {
+            if(gouda.isSelected()){
+                goudaExtra.setDisable(false);
+                goudaExtra.setSelected(false);
+            }
+
+            if(!gouda.isSelected()){
+                goudaExtra.setDisable(true);
+                goudaExtra.setSelected(false);
             }
         });
 
         next.setOnAction(event -> {
-            if(beef.isSelected()){
-                Topping newTopping = new Protein("Beef", beefExtra.isSelected());
-                newBurger.addTopping(newTopping);
+            if(american.isSelected()){
+                Topping newCheese = new Cheese("American", americanExtra.isSelected());
+                newBurger.addTopping(newCheese);
             }
-            if(turkey.isSelected()){
-                Topping newTopping = new Protein("Turkey", turkeyExtra.isSelected());
-                newBurger.addTopping(newTopping);
+            if(cheddar.isSelected()){
+                Topping newCheese = new Cheese("Cheddar", cheddarExtra.isSelected());
+                newBurger.addTopping(newCheese);
             }
-            if(chicken.isSelected()){
-                Topping newTopping = new Protein("Chicken Breast", chickenExtra.isSelected());
-                newBurger.addTopping(newTopping);
+            if(pepperjack.isSelected()){
+                Topping newCheese = new Cheese("Pepperjack", pepperjackExtra.isSelected());
+                newBurger.addTopping(newCheese);
             }
-            if(impossible.isSelected()){
-                Topping newTopping = new Protein("Impossible", impossibleExtra.isSelected());
-                newBurger.addTopping(newTopping);
+            if(provolone.isSelected()){
+                Topping newCheese = new Cheese("Provolone", provoloneExtra.isSelected());
+                newBurger.addTopping(newCheese);
             }
-            if(veggie.isSelected()){
-                Topping newTopping = new Protein("Veggie", veggieExtra.isSelected());
-                newBurger.addTopping(newTopping);
+            if(gouda.isSelected()){
+                Topping newCheese = new Cheese("Gouda", goudaExtra.isSelected());
+                newBurger.addTopping(newCheese);
             }
-            cheeseMenu(newBurger);
+            regularToppingMenu(newBurger);
 
         });
 
-        beef.setPrefWidth(120);
-        turkey.setPrefWidth(120);
-        chicken.setPrefWidth(120);
-        impossible.setPrefWidth(120);
-        veggie.setPrefWidth(120);
+        american.setPrefWidth(120);
+        cheddar.setPrefWidth(120);
+        pepperjack.setPrefWidth(120);
+        provolone.setPrefWidth(120);
+        gouda.setPrefWidth(120);
 
-        beefExtra.setPrefWidth(120);
-        turkeyExtra.setPrefWidth(120);
-        chickenExtra.setPrefWidth(120);
-        impossibleExtra.setPrefWidth(120);
-        veggieExtra.setPrefWidth(120);
+        americanExtra.setPrefWidth(120);
+        cheddarExtra.setPrefWidth(120);
+        pepperjackExtra.setPrefWidth(120);
+        provoloneExtra.setPrefWidth(120);
+        goudaExtra.setPrefWidth(120);
 
         GridPane options = new GridPane();
         options.setAlignment(Pos.CENTER);
         options.setVgap(10);
 
-        options.add(beef, 0, 0);
-        options.add(beefExtra, 1, 0);
-        options.add(turkey, 0, 1);
-        options.add(turkeyExtra, 1, 1);
-        options.add(chicken, 0, 2);
-        options.add(chickenExtra, 1, 2);
-        options.add(impossible, 0, 3);
-        options.add(impossibleExtra, 1, 3);
-        options.add(veggie, 0, 4);
-        options.add(veggieExtra, 1, 4);
+        options.add(american, 0, 0);
+        options.add(americanExtra, 1, 0);
+        options.add(cheddar, 0, 1);
+        options.add(cheddarExtra, 1, 1);
+        options.add(pepperjack, 0, 2);
+        options.add(pepperjackExtra, 1, 2);
+        options.add(provolone, 0, 3);
+        options.add(provoloneExtra, 1, 3);
+        options.add(gouda, 0, 4);
+        options.add(goudaExtra, 1, 4);
 
         VBox content = new VBox(10);
         content.setAlignment(Pos.CENTER);
         content.setPadding(new Insets(20));
 
-        content.getChildren().addAll(title, options, next);
+        content.getChildren().addAll(title, options, next, burgerPrice);
 
         orderLayout.setCenter(content);
     }
+
+        private void regularToppingMenu(Burger newBurger){
+            Label title = new Label("Please select your toppings");
+            Label burgerPrice = new Label("Burger Price: " +
+                    "$" + newBurger.getPrice().setScale(2));
+
+            CheckBox lettuce = new CheckBox("Lettuce");
+            CheckBox tomato = new CheckBox("Tomato");
+            CheckBox onions = new CheckBox("Onions");
+            CheckBox mushrooms = new CheckBox("Mushrooms");
+            CheckBox pickles = new CheckBox("Pickles");
+            CheckBox jalapenos = new CheckBox("Jalapenos");
+            CheckBox spinach = new CheckBox("Spinach");
+            CheckBox bellPeppers = new CheckBox("Bell Peppers");
+
+            Button next = new Button("Next");
+
+
+            next.setOnAction(event -> {
+                if(lettuce.isSelected()){
+                    Topping newTopping = new RegularTopping("Lettuce");
+                    newBurger.addTopping(newTopping);
+                }
+                if(tomato.isSelected()){
+                    Topping newTopping = new RegularTopping("Tomato");
+                    newBurger.addTopping(newTopping);
+                }
+                if(onions.isSelected()){
+                    Topping newTopping = new RegularTopping("Onions");
+                    newBurger.addTopping(newTopping);
+                }
+                if(mushrooms.isSelected()){
+                    Topping newTopping = new RegularTopping("Mushrooms");
+                    newBurger.addTopping(newTopping);
+                }
+                if(pickles.isSelected()){
+                    Topping newTopping = new RegularTopping("Pickles");
+                    newBurger.addTopping(newTopping);
+                }
+                if(jalapenos.isSelected()){
+                    Topping newTopping = new RegularTopping("Jalapenos");
+                    newBurger.addTopping(newTopping);
+                }
+                if(spinach.isSelected()){
+                    Topping newTopping = new RegularTopping("Spinach");
+                    newBurger.addTopping(newTopping);
+                }
+                if(bellPeppers.isSelected()){
+                    Topping newTopping = new RegularTopping("Bell Peppers");
+                    newBurger.addTopping(newTopping);
+                }
+                sauceMenu(newBurger);
+
+            });
+
+            lettuce.setPrefWidth(120);
+            tomato.setPrefWidth(120);
+            onions.setPrefWidth(120);
+            mushrooms.setPrefWidth(120);
+            pickles.setPrefWidth(120);
+            jalapenos.setPrefWidth(120);
+            spinach.setPrefWidth(120);
+            bellPeppers.setPrefWidth(120);
+
+            GridPane options = new GridPane();
+            options.setAlignment(Pos.CENTER);
+            options.setVgap(10);
+
+            options.add(lettuce, 0, 0);
+            options.add(tomato, 0, 1);
+            options.add(onions, 0, 2);
+            options.add(mushrooms, 0, 3);
+            options.add(pickles, 0, 4);
+            options.add(jalapenos, 0, 5);
+            options.add(spinach, 0, 6);
+            options.add(bellPeppers, 0, 7);
+
+            VBox content = new VBox(10);
+            content.setAlignment(Pos.CENTER);
+            content.setPadding(new Insets(20));
+
+            content.getChildren().addAll(title, options, next, burgerPrice);
+
+            orderLayout.setCenter(content);
+        }
+
+        private void sauceMenu(Burger newBurger){
+            Label title = new Label("Please select your sauces");
+            Label burgerPrice = new Label("Burger Price: " +
+                    "$" + newBurger.getPrice().setScale(2));
+
+            CheckBox ketchup = new CheckBox("Ketchup");
+            CheckBox mustard = new CheckBox("Mustard");
+            CheckBox mayo = new CheckBox("Mayo");
+            CheckBox bbqSauce = new CheckBox("BBQ Sauce");
+            CheckBox buffalo = new CheckBox("Buffalo");
+            CheckBox ranch = new CheckBox("Ranch");
+
+            Button next = new Button("Next");
+
+
+            next.setOnAction(event -> {
+                if(ketchup.isSelected()){
+                    Topping newSauce = new Sauce("Ketchup");
+                    newBurger.addTopping(newSauce);
+                }
+                if(mustard.isSelected()){
+                    Topping newSauce = new Sauce("Mustard");
+                    newBurger.addTopping(newSauce);
+                }
+                if(mayo.isSelected()){
+                    Topping newSauce = new Sauce("Mayo");
+                    newBurger.addTopping(newSauce);
+                }
+                if(bbqSauce.isSelected()){
+                    Topping newSauce = new Sauce("BBQ Sauce");
+                    newBurger.addTopping(newSauce);
+                }
+                if(buffalo.isSelected()){
+                    Topping newSauce = new Sauce("Buffalo");
+                    newBurger.addTopping(newSauce);
+                }
+                if(ranch.isSelected()){
+                    Topping newSauce = new Sauce("Ranch");
+                    newBurger.addTopping(newSauce);
+                }
+                wellDoneMenu(newBurger);
+
+            });
+
+            ketchup.setPrefWidth(120);
+            mustard.setPrefWidth(120);
+            mayo.setPrefWidth(120);
+            bbqSauce.setPrefWidth(120);
+            buffalo.setPrefWidth(120);
+            ranch.setPrefWidth(120);
+
+            GridPane options = new GridPane();
+            options.setAlignment(Pos.CENTER);
+            options.setVgap(10);
+
+            options.add(ketchup, 0, 0);
+            options.add(mustard, 0, 1);
+            options.add(mayo, 0, 2);
+            options.add(bbqSauce, 0, 3);
+            options.add(buffalo, 0, 4);
+            options.add(ranch, 0, 5);
+
+            VBox content = new VBox(10);
+            content.setAlignment(Pos.CENTER);
+            content.setPadding(new Insets(20));
+
+            content.getChildren().addAll(title, options, next, burgerPrice);
+
+            orderLayout.setCenter(content);
+        }
+
+        private void wellDoneMenu(Burger newBurger){
+            Label title = new Label("Would you like your burger well done?");
+            Label burgerPrice = new Label("Burger Price: " +
+                    "$" + newBurger.getPrice().setScale(2));
+
+            Button yes = new Button("Yes");
+            Button no = new Button("No");
+
+            yes.setOnAction(event -> {
+                newBurger.setWellDone(true);
+                confirmScreen(newBurger);
+            });
+
+            no.setOnAction(event -> {
+                newBurger.setWellDone(false);
+                confirmScreen(newBurger);
+            });
+
+            yes.setPrefSize(180, 120);
+            no.setPrefSize(180, 120);
+
+            VBox content = new VBox(10);
+            content.setAlignment(Pos.CENTER);
+            content.setPadding(new Insets(20));
+
+            content.getChildren().addAll(title, yes, no, burgerPrice);
+
+            orderLayout.setCenter(content);
+        }
+
+        private void confirmScreen(Burger newBurger){
+            Label title = new Label("Your burger");
+
+            TextArea burger = new TextArea(newBurger.toString());
+
+            Label burgerPrice = new Label("Burger Price: $" + newBurger.getPrice()
+                    .setScale(2));
+
+            Button confirm = new Button("Confirm");
+            Button cancel = new Button("Cancel");
+
+            confirm.setOnAction(event -> {
+                newOrder.addItem(newBurger);
+                updateCart();
+                showBurgerMenu();
+            });
+
+            cancel.setOnAction(event -> {
+                newOrder = null;
+                showBurgerMenu();
+            });
+
+            VBox content = new VBox(10);
+            content.setAlignment(Pos.CENTER);
+            content.setPadding(new Insets(20));
+
+            content.getChildren().addAll(title, burger, burgerPrice, confirm, cancel);
+
+            orderLayout.setCenter(content);
+        }
 
     // Drinks
     private void showDrinkMenu() {
@@ -801,3 +1031,4 @@ public class GraphicalUserInterface extends Application {
         launch(args);
     }
 }
+
