@@ -66,6 +66,11 @@ public class GraphicalUserInterface extends Application {
         });
 
         Scene scene = new Scene(root, 1200, 800);
+
+        scene.getStylesheets().add(
+                getClass().getResource("/styles.css").toExternalForm()
+        );
+
         stage.setScene(scene);
     }
 
@@ -169,6 +174,10 @@ public class GraphicalUserInterface extends Application {
         showBurgerMenu();
 
         Scene scene = new Scene(orderLayout, 1200, 800);
+
+        scene.getStylesheets().add(
+                getClass().getResource("/styles.css").toExternalForm()
+        );
 
         stage.setScene(scene);
     }
@@ -802,6 +811,7 @@ public class GraphicalUserInterface extends Application {
             Label title = new Label("Your burger");
 
             TextArea burger = new TextArea(newBurger.toString());
+            burger.setEditable(false);
 
             Label burgerPrice = new Label("Burger Price: $" + newBurger.getPrice()
                     .setScale(2));
@@ -816,7 +826,6 @@ public class GraphicalUserInterface extends Application {
             });
 
             cancel.setOnAction(event -> {
-                newOrder = null;
                 showBurgerMenu();
             });
 

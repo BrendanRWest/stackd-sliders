@@ -1,0 +1,32 @@
+
+.root {
+    -fx-background-color: #F4EFE6;
+    -fx-font-family: "Arial";
+    -fx-font-size: 15px;
+}
+
+.label {
+    -fx-text-fill: #242424;
+}
+
+.button {
+    -fx-background-color: #242424;
+    -fx-text-fill: white;
+    -fx-background-radius: 8px;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-padding: 12px 24px;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #444444;
+}
+
+.button:pressed {
+    -fx-background-color: #111111;
+}
+
+.button:disabled {
+    -fx-opacity: 0.45;
+}
