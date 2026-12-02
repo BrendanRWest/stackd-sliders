@@ -100,3 +100,26 @@
 .check-box:selected .mark {
     -fx-background-color: white;
 }
+
+.product-card {
+    -fx-background-color: white;
+    -fx-background-radius: 14px;
+    -fx-border-color: #DED8CE;
+    -fx-border-radius: 14px;
+    -fx-padding: 18px;
+    -fx-pref-width: 210px;
+}
+
+.product-card:hover {
+    -fx-border-color: #B85C38;
+}
+
+.product-name {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.product-price {
+    -fx-font-size: 14px;
+    -fx-text-fill: #77634D;
+}

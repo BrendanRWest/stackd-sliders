@@ -17,6 +17,9 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.scene.control.TextArea;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.control.ContentDisplay;
 
 import java.awt.*;
 
@@ -225,7 +228,28 @@ public class GraphicalUserInterface extends Application {
 
         Label burgerPrice = new Label("Burger Price: $0.00");
 
-        Button single = new Button("Single");
+        Label singleName = new Label("The Single");
+        Label singlePrice = new Label("Starting at $4.50");
+
+        Button single = new Button("Build Yours");
+
+        Image singleImage = new Image(
+                getClass().getResource("/images/single.jpg")
+                        .toExternalForm()
+        );
+
+        ImageView singleView = new ImageView(singleImage);
+
+        singleView.setFitWidth(160);
+        singleView.setFitHeight(120);
+        singleView.setPreserveRatio(true);
+        singleView.setSmooth(true);
+
+        single.setGraphic(singleView);
+        single.setContentDisplay(ContentDisplay.TOP);
+        single.setGraphicTextGap(12);
+        single.setPrefSize(200, 220);
+
         Button aDouble = new Button("Double");
         Button triple = new Button("Triple");
 
@@ -241,7 +265,21 @@ public class GraphicalUserInterface extends Application {
             bunMenu(3);
         });
 
-        single.setPrefSize(180, 100);
+        VBox singleCard = new VBox(12);
+
+        singleCard.setAlignment(Pos.CENTER);
+
+        singleCard.getChildren().addAll(
+                singleView,
+                singleName,
+                singlePrice,
+                single
+        );
+
+        singleCard.getStyleClass().add("product-card");
+        singleName.getStyleClass().add("product-name");
+        singlePrice.getStyleClass().add("product-price");
+
         aDouble.setPrefSize(180, 100);
         triple.setPrefSize(180, 100);
 
@@ -251,7 +289,7 @@ public class GraphicalUserInterface extends Application {
         menu.setVgap(20);
         menu.setAlignment(Pos.CENTER);
 
-        menu.add(single, 0, 0);
+        menu.add(singleCard, 0, 0);
         menu.add(aDouble, 1, 0);
         menu.add(triple, 0, 1);
 
