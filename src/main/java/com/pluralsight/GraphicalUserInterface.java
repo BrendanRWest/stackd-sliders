@@ -19,9 +19,6 @@ import javafx.stage.Stage;
 import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.control.ContentDisplay;
-
-import java.awt.*;
 
 public class GraphicalUserInterface extends Application {
 
@@ -225,33 +222,49 @@ public class GraphicalUserInterface extends Application {
 
         Label title = new Label("Build Your Burger");
         title.getStyleClass().add("title");
-
         Label burgerPrice = new Label("Burger Price: $0.00");
 
         Label singleName = new Label("The Single");
         Label singlePrice = new Label("Starting at $4.50");
-
         Button single = new Button("Build Yours");
 
         Image singleImage = new Image(
                 getClass().getResource("/images/single.jpg")
                         .toExternalForm()
         );
-
         ImageView singleView = new ImageView(singleImage);
-
         singleView.setFitWidth(160);
         singleView.setFitHeight(120);
         singleView.setPreserveRatio(true);
         singleView.setSmooth(true);
 
-        single.setGraphic(singleView);
-        single.setContentDisplay(ContentDisplay.TOP);
-        single.setGraphicTextGap(12);
-        single.setPrefSize(200, 220);
+        Label doubleName = new Label("The Double");
+        Label doublePrice = new Label("Starting at $7.50");
+        Button aDouble = new Button("Build Yours");
 
-        Button aDouble = new Button("Double");
-        Button triple = new Button("Triple");
+        Image doubleImage = new Image(
+                getClass().getResource("/images/double.jpg")
+                        .toExternalForm()
+        );
+        ImageView doubleView = new ImageView(doubleImage);
+        doubleView.setFitWidth(160);
+        doubleView.setFitHeight(120);
+        doubleView.setPreserveRatio(true);
+        doubleView.setSmooth(true);
+
+        Label tripleName = new Label("The Triple");
+        Label triplePrice = new Label("Starting at $9.50");
+        Button triple = new Button("Build Yours");
+
+        Image tripleImage = new Image(
+                getClass().getResource("/images/triple.jpg")
+                        .toExternalForm()
+        );
+        ImageView tripleView = new ImageView(tripleImage);
+        tripleView.setFitWidth(160);
+        tripleView.setFitHeight(120);
+        tripleView.setPreserveRatio(true);
+        tripleView.setSmooth(true);
 
         single.setOnAction(event -> {
             bunMenu(1);
@@ -266,22 +279,40 @@ public class GraphicalUserInterface extends Application {
         });
 
         VBox singleCard = new VBox(12);
-
         singleCard.setAlignment(Pos.CENTER);
-
         singleCard.getChildren().addAll(
                 singleView,
                 singleName,
                 singlePrice,
                 single
         );
-
         singleCard.getStyleClass().add("product-card");
         singleName.getStyleClass().add("product-name");
         singlePrice.getStyleClass().add("product-price");
 
-        aDouble.setPrefSize(180, 100);
-        triple.setPrefSize(180, 100);
+        VBox doubleCard = new VBox(12);
+        doubleCard.setAlignment(Pos.CENTER);
+        doubleCard.getChildren().addAll(
+                doubleView,
+                doubleName,
+                doublePrice,
+                aDouble
+        );
+        doubleCard.getStyleClass().add("product-card");
+        doubleName.getStyleClass().add("product-name");
+        doublePrice.getStyleClass().add("product-price");
+
+        VBox tripleCard = new VBox(12);
+        tripleCard.setAlignment(Pos.CENTER);
+        tripleCard.getChildren().addAll(
+                tripleView,
+                tripleName,
+                triplePrice,
+                triple
+        );
+        tripleCard.getStyleClass().add("product-card");
+        tripleName.getStyleClass().add("product-name");
+        triplePrice.getStyleClass().add("product-price");
 
         GridPane menu = new GridPane();
 
@@ -290,8 +321,8 @@ public class GraphicalUserInterface extends Application {
         menu.setAlignment(Pos.CENTER);
 
         menu.add(singleCard, 0, 0);
-        menu.add(aDouble, 1, 0);
-        menu.add(triple, 0, 1);
+        menu.add(doubleCard, 1, 0);
+        menu.add(tripleCard, 0, 1);
 
         VBox content = new VBox(20);
 
@@ -299,7 +330,7 @@ public class GraphicalUserInterface extends Application {
         content.setPadding(new Insets(20));
 
         content.getChildren().addAll(
-                title, menu,burgerPrice
+                title, menu, burgerPrice
         );
 
         orderLayout.setCenter(content);
