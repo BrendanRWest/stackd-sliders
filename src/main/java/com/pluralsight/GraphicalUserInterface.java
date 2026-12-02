@@ -333,25 +333,89 @@ public class GraphicalUserInterface extends Application {
         veggieExtra.setDisable(true);
 
         beef.setOnAction(event -> {
-            beefExtra.setDisable(false);
+            if(beef.isSelected()){
+                beefExtra.setDisable(false);
+                beefExtra.setSelected(false);
+            }
+
+            if(!beef.isSelected()){
+                beefExtra.setDisable(true);
+                beefExtra.setSelected(false);
+            }
         });
 
         turkey.setOnAction(event -> {
-            turkeyExtra.setDisable(false);
+            if(turkey.isSelected()){
+                turkeyExtra.setDisable(false);
+                turkeyExtra.setSelected(false);
+            }
+
+            if(!turkey.isSelected()){
+                turkeyExtra.setDisable(true);
+                turkeyExtra.setSelected(false);
+            }
         });
 
         chicken.setOnAction(event -> {
-            chickenExtra.setDisable(false);
+            if(chicken.isSelected()){
+                chickenExtra.setDisable(false);
+                chickenExtra.setSelected(false);
+            }
+
+            if(!chicken.isSelected()){
+                chickenExtra.setDisable(true);
+                chickenExtra.setSelected(false);
+            }
         });
 
         impossible.setOnAction(event -> {
-            impossibleExtra.setDisable(false);
+            if(impossible.isSelected()){
+                impossibleExtra.setDisable(false);
+                impossibleExtra.setSelected(false);
+            }
+
+            if(!impossible.isSelected()){
+                impossibleExtra.setDisable(true);
+                impossibleExtra.setSelected(false);
+            }
         });
 
         veggie.setOnAction(event -> {
-            veggieExtra.setDisable(false);
+            if(veggie.isSelected()){
+                veggieExtra.setDisable(false);
+                veggieExtra.setSelected(false);
+            }
+
+            if(!veggie.isSelected()){
+                veggieExtra.setDisable(true);
+                veggieExtra.setSelected(false);
+            }
         });
 
+        next.setOnAction(event -> {
+            if(beef.isSelected()){
+                Topping newTopping = new Protein("Beef", beefExtra.isSelected());
+                newBurger.addTopping(newTopping);
+            }
+            if(turkey.isSelected()){
+                Topping newTopping = new Protein("Turkey", turkeyExtra.isSelected());
+                newBurger.addTopping(newTopping);
+            }
+            if(chicken.isSelected()){
+                Topping newTopping = new Protein("Chicken Breast", chickenExtra.isSelected());
+                newBurger.addTopping(newTopping);
+            }
+            if(impossible.isSelected()){
+                Topping newTopping = new Protein("Impossible", impossibleExtra.isSelected());
+                newBurger.addTopping(newTopping);
+            }
+            if(veggie.isSelected()){
+                Topping newTopping = new Protein("Veggie", veggieExtra.isSelected());
+                newBurger.addTopping(newTopping);
+            }
+            cheeseMenu(newBurger);
+
+        });
 
         beef.setPrefWidth(120);
         turkey.setPrefWidth(120);
@@ -388,6 +452,151 @@ public class GraphicalUserInterface extends Application {
 
         orderLayout.setCenter(content);
 
+
+    }
+
+    private void cheeseMenu(Burger newBurger){
+        Label title = new Label("Would you like cheese?");
+
+        CheckBox american = new CheckBox("American");
+        CheckBox cheddar = new CheckBox("");
+        CheckBox pepperjack = new CheckBox("Grilled Chicken");
+        CheckBox provolone = new CheckBox("Impossible");
+        CheckBox gouda = new CheckBox("Veggie");
+
+        Button next = new Button("Next");
+
+        CheckBox beefExtra = new CheckBox("Extra");
+        CheckBox turkeyExtra = new CheckBox("Extra");
+        CheckBox chickenExtra = new CheckBox("Extra");
+        CheckBox impossibleExtra = new CheckBox("Extra");
+        CheckBox veggieExtra = new CheckBox("Extra");
+
+        beefExtra.setDisable(true);
+        turkeyExtra.setDisable(true);
+        chickenExtra.setDisable(true);
+        impossibleExtra.setDisable(true);
+        veggieExtra.setDisable(true);
+
+        beef.setOnAction(event -> {
+            if(beef.isSelected()){
+                beefExtra.setDisable(false);
+                beefExtra.setSelected(false);
+            }
+
+            if(!beef.isSelected()){
+                beefExtra.setDisable(true);
+                beefExtra.setSelected(false);
+            }
+        });
+
+        turkey.setOnAction(event -> {
+            if(turkey.isSelected()){
+                turkeyExtra.setDisable(false);
+                turkeyExtra.setSelected(false);
+            }
+
+            if(!turkey.isSelected()){
+                turkeyExtra.setDisable(true);
+                turkeyExtra.setSelected(false);
+            }
+        });
+
+        chicken.setOnAction(event -> {
+            if(chicken.isSelected()){
+                chickenExtra.setDisable(false);
+                chickenExtra.setSelected(false);
+            }
+
+            if(!chicken.isSelected()){
+                chickenExtra.setDisable(true);
+                chickenExtra.setSelected(false);
+            }
+        });
+
+        impossible.setOnAction(event -> {
+            if(impossible.isSelected()){
+                impossibleExtra.setDisable(false);
+                impossibleExtra.setSelected(false);
+            }
+
+            if(!impossible.isSelected()){
+                impossibleExtra.setDisable(true);
+                impossibleExtra.setSelected(false);
+            }
+        });
+
+        veggie.setOnAction(event -> {
+            if(veggie.isSelected()){
+                veggieExtra.setDisable(false);
+                veggieExtra.setSelected(false);
+            }
+
+            if(!veggie.isSelected()){
+                veggieExtra.setDisable(true);
+                veggieExtra.setSelected(false);
+            }
+        });
+
+        next.setOnAction(event -> {
+            if(beef.isSelected()){
+                Topping newTopping = new Protein("Beef", beefExtra.isSelected());
+                newBurger.addTopping(newTopping);
+            }
+            if(turkey.isSelected()){
+                Topping newTopping = new Protein("Turkey", turkeyExtra.isSelected());
+                newBurger.addTopping(newTopping);
+            }
+            if(chicken.isSelected()){
+                Topping newTopping = new Protein("Chicken Breast", chickenExtra.isSelected());
+                newBurger.addTopping(newTopping);
+            }
+            if(impossible.isSelected()){
+                Topping newTopping = new Protein("Impossible", impossibleExtra.isSelected());
+                newBurger.addTopping(newTopping);
+            }
+            if(veggie.isSelected()){
+                Topping newTopping = new Protein("Veggie", veggieExtra.isSelected());
+                newBurger.addTopping(newTopping);
+            }
+            cheeseMenu(newBurger);
+
+        });
+
+        beef.setPrefWidth(120);
+        turkey.setPrefWidth(120);
+        chicken.setPrefWidth(120);
+        impossible.setPrefWidth(120);
+        veggie.setPrefWidth(120);
+
+        beefExtra.setPrefWidth(120);
+        turkeyExtra.setPrefWidth(120);
+        chickenExtra.setPrefWidth(120);
+        impossibleExtra.setPrefWidth(120);
+        veggieExtra.setPrefWidth(120);
+
+        GridPane options = new GridPane();
+        options.setAlignment(Pos.CENTER);
+        options.setVgap(10);
+
+        options.add(beef, 0, 0);
+        options.add(beefExtra, 1, 0);
+        options.add(turkey, 0, 1);
+        options.add(turkeyExtra, 1, 1);
+        options.add(chicken, 0, 2);
+        options.add(chickenExtra, 1, 2);
+        options.add(impossible, 0, 3);
+        options.add(impossibleExtra, 1, 3);
+        options.add(veggie, 0, 4);
+        options.add(veggieExtra, 1, 4);
+
+        VBox content = new VBox(10);
+        content.setAlignment(Pos.CENTER);
+        content.setPadding(new Insets(20));
+
+        content.getChildren().addAll(title, options, next);
+
+        orderLayout.setCenter(content);
     }
 
     // Drinks
