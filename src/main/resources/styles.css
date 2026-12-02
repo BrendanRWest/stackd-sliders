@@ -20,7 +20,7 @@
 }
 
 .button {
-    -fx-background-color: #242424;
+    -fx-background-color: #222222;
     -fx-text-fill: white;
     -fx-background-radius: 8px;
     -fx-font-size: 15px;
@@ -29,8 +29,24 @@
     -fx-cursor: hand;
 }
 
+.button.confirm-button {
+    -fx-background-color: #38734D;
+}
+
+.button.confirm-button:hover {
+    -fx-background-color: #2C5C3D;
+}
+
+.button.cancel-button {
+    -fx-background-color: #B85C38;
+}
+
+.button.cancel-button:hover {
+    -fx-background-color: #974A2D;
+}
+
 .header {
-    -fx-background-color: #242424;
+    -fx-background-color: #222222;
     -fx-background-radius: 10px;
 }
 
@@ -60,4 +76,27 @@
 
 .button:disabled {
     -fx-opacity: 0.45;
+}
+
+.check-box {
+    -fx-font-size: 17px;
+    -fx-text-fill: #242424;
+    -fx-padding: 6px;
+    -fx-cursor: hand;
+}
+
+.check-box .box {
+    -fx-background-color: white;
+    -fx-border-color: #B5AA99;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+}
+
+.check-box:selected .box {
+    -fx-background-color: #242424;
+    -fx-border-color: #242424;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: white;
 }

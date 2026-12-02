@@ -818,8 +818,8 @@ public class GraphicalUserInterface extends Application {
                 confirmScreen(newBurger);
             });
 
-            yes.setPrefSize(180, 120);
-            no.setPrefSize(180, 120);
+            yes.setPrefSize(100, 60);
+            no.setPrefSize(100, 60);
 
             VBox content = new VBox(10);
             content.setAlignment(Pos.CENTER);
@@ -842,6 +842,9 @@ public class GraphicalUserInterface extends Application {
 
             Button confirm = new Button("Confirm");
             Button cancel = new Button("Cancel");
+
+            confirm.getStyleClass().add("confirm-button");
+            cancel.getStyleClass().add("cancel-button");
 
             confirm.setOnAction(event -> {
                 newOrder.addItem(newBurger);
