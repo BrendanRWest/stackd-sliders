@@ -15,6 +15,10 @@ public class Order {
         items.add(item);
     }
 
+    public void removeItem(int i) {
+        items.remove(i);
+    }
+
     public boolean isEmpty(){
         return items.isEmpty();
     }

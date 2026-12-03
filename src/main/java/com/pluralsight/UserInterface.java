@@ -1,5 +1,7 @@
 package com.pluralsight;
 import com.pluralsight.order.*;
+
+import java.util.List;
 import java.util.Scanner;
 
 public class UserInterface {
@@ -12,12 +14,12 @@ public class UserInterface {
 
     public static void displayHomeMenu(){
         boolean condition = true;
-        System.out.println("--- Welcome to Stack'd Sliders ---");
+        System.out.println("\n--- Welcome to Stack'd Sliders ---");
 
         while(condition){
-            System.out.println("1) New Order");
+            System.out.println("\n1) New Order");
             System.out.println("0) Exit");
-            System.out.print("Your choice: ");;
+            System.out.print("\nYour choice: ");;
 
             String choice = scan.nextLine();
 
@@ -30,7 +32,7 @@ public class UserInterface {
                     condition = false;
                     break;
                 default:
-                    System.out.println("Invalid choice, please try again.");
+                    System.out.println("\nInvalid choice, please try again.");
                     break;
             }
         }
@@ -41,38 +43,40 @@ public class UserInterface {
 
         boolean condition = true;
 
-        while(condition){
-            System.out.println("1) Add Burger");
-            System.out.println("2) Add Drink");
-            System.out.println("3) Add Side");
-            System.out.println("4) Checkout");
-            System.out.println("0) Cancel Order");
-            System.out.print("Your choice: ");
+            while(condition){
+                System.out.println("\n1) Add Burger");
+                System.out.println("2) Add Drink");
+                System.out.println("3) Add Side");
+                System.out.println("4) Checkout");
+                System.out.println("0) Cancel Order");
+                System.out.print("\nYour choice: ");
 
-            String choice = scan.nextLine();
+                String choice = scan.nextLine();
 
-            switch (choice){
-                case "1":
-                    displayAddBurgerMenu();
-                    break;
-                case "2":
-                    displayAddDrinkMenu();
-                    break;
-                case "3":
-                    displayAddSideMenu();
-                    break;
-                case "4":
-                    displayCheckoutMenu();
-                    condition = false;
-                    break;
-                case "0":
-                    condition = false;
-                    break;
-                default:
-                    System.out.println("Invalid choice, please try again.");
-                    break;
+                switch (choice){
+                    case "1":
+                        displayAddBurgerMenu();
+                        break;
+                    case "2":
+                        displayAddDrinkMenu();
+                        break;
+                    case "3":
+                        displayAddSideMenu();
+                        break;
+                    case "4":
+                        displayCheckoutMenu();
+                        condition = false;
+                        break;
+                    case "0":
+                        newOrder = null;
+                        condition = false;
+                        break;
+                    default:
+                        System.out.println("\nInvalid choice, please try again.");
+                        break;
+                }
             }
-        }
+
     }
 
     public static void displayAddBurgerMenu(){
@@ -88,8 +92,26 @@ public class UserInterface {
         addSauce(newBurger);
         newBurger.setWellDone(wellDoneInput());
 
-        newOrder.addItem(newBurger);
-        System.out.println("\nYour burger has been added to your order!");
+        System.out.println("\nYour burger:\n");
+        System.out.println(newBurger);
+        System.out.println("\nIs everything correct?");
+        System.out.println("\n1) Yes, confirm and add to order");
+        System.out.println("2) Cancel burger order");
+        System.out.print("\nYour choice: ");
+
+        String choice = scan.nextLine();
+        switch(choice){
+            case "1":
+                newOrder.addItem(newBurger);
+                System.out.println("\nYour burger has been added to your order!");
+                break;
+            case "2":
+                System.out.println("Burger order canceled.");
+                break;
+            default:
+                System.out.println("Invalid input, please try again.");
+                break;
+        }
     }
 
     public static void displayAddDrinkMenu(){
@@ -99,13 +121,14 @@ public class UserInterface {
         String drinkType = "";
 
         while(condition){
-            System.out.println("What type of drink would you like?");
-            System.out.println("1) Soda");
+            System.out.println("\nWhat type of drink would you like?");
+            System.out.println("\n1) Soda");
             System.out.println("2) Iced Tea");
             System.out.println("3) Lemonade");
             System.out.println("4) Beer");
             System.out.println("5) Cocktail");
-            System.out.print("Your choice: ");
+            System.out.println("0) Cancel");
+            System.out.print("\nYour choice: ");
 
             String choice = scan.nextLine();
 
@@ -130,126 +153,179 @@ public class UserInterface {
                     drinkType = "Cocktail";
                     condition = false;
                     break;
+                case "0":
+                    System.out.println("Drink order canceled.");
+                    condition = false;
+                    break;
                 default:
-                    System.out.println("Invalid choice, please try again.");
+                    System.out.println("\nInvalid choice, please try again.");
                     break;
             }
         }
-
+        boolean created = false;
         while(condition2){
-            System.out.println("What size of drink would you like?");
-            System.out.println("1) Small (12oz)");
+            System.out.println("\nWhat size of drink would you like?");
+            System.out.println("\n1) Small (12oz)");
             System.out.println("2) Medium (16oz)");
             System.out.println("3) Large (24oz)");
-            System.out.print("Your choice: ");
+            System.out.println("0) Cancel");
+            System.out.print("\nYour choice: ");
 
             String choice2 = scan.nextLine();
 
             switch(choice2){
                 case "1":
                     drinkSize = "Small";
+                    created = true;
                     condition2 = false;
                     break;
                 case "2":
                     drinkSize = "Medium";
+                    created = true;
                     condition2 = false;
                     break;
                 case "3":
                     drinkSize = "Large";
+                    created = true;
+                    condition2 = false;
+                    break;
+                case "0":
+                    System.out.println("Drink order canceled");
                     condition2 = false;
                     break;
                 default:
-                    System.out.println("Invalid choice, please try again.");
+                    System.out.println("\nInvalid choice, please try again.");
                     break;
             }
         }
+        if(created){
+            Drink newDrink = new Drink(drinkSize, drinkType);
+            newOrder.addItem(newDrink);
+            System.out.println("\nA " + drinkSize + " " + drinkType + " has been" +
+                    " added to your order.");
+        }
 
-        Drink newDrink = new Drink(drinkSize, drinkType);
-        newOrder.addItem(newDrink);
     }
 
     public static void displayAddSideMenu(){
         boolean condition = true;
+        boolean created = false;
         String sideType = "";
 
         while(condition){
-            System.out.println("What type of side would you like?");
-            System.out.println("1) Regular Fries");
+            System.out.println("\nWhat type of side would you like?");
+            System.out.println("\n1) Regular Fries");
             System.out.println("2) Curly Fries");
             System.out.println("3) Tater Tots");
             System.out.println("4) Onion Rings");
             System.out.println("5) Pub Chips");
-            System.out.print("Your choice: ");
+            System.out.println("0) Cancel");
+            System.out.print("\nYour choice: ");
 
             String choice = scan.nextLine();
 
             switch(choice){
                 case "1":
                     sideType = "Regular Fries";
+                    created = true;
                     condition = false;
                     break;
                 case "2":
                     sideType = "Curly Fries";
+                    created = true;
                     condition = false;
                     break;
                 case "3":
                     sideType = "Tater Tots";
+                    created = true;
                     condition = false;
                     break;
                 case "4":
                     sideType = "Onion Rings";
+                    created = true;
                     condition = false;
                     break;
                 case "5":
                     sideType = "Pub Chips";
+                    created = true;
+                    condition = false;
+                    break;
+                case "0":
+                    System.out.println("Side order canceled.");
                     condition = false;
                     break;
                 default:
-                    System.out.println("Invalid choice, please try again.");
+                    System.out.println("\nInvalid choice, please try again.");
                     break;
             }
         }
-
-        Side newSide = new Side(sideType);
-        newOrder.addItem(newSide);
+        if(created){
+            Side newSide = new Side(sideType);
+            newOrder.addItem(newSide);
+            System.out.println("\nAdded " + newSide.getSideType() + " to your order.");
+        }
     }
 
-    public static void displayCheckoutMenu(){
+    public static void displayCheckoutMenu() {
         boolean condition = true;
 
-        if(!newOrder.isEmpty()){
-            while(condition){
-                System.out.println("Check out?");
-                System.out.println("1) Confirm");
-                System.out.println("0) Cancel");
-                System.out.print("Your choice: ");
+        if (!newOrder.isEmpty()) {
+            while (condition) {
+                System.out.println("\nYour order: \n");
+                System.out.println(newOrder.toString());
+
+                System.out.println("\nCheck out?");
+                System.out.println("\n1) Confirm");
+                System.out.println("2) Edit Order");
+                System.out.println("0) Cancel Order");
+                System.out.print("\nYour choice: ");
 
                 String choice = scan.nextLine();
 
-                switch (choice){
+                switch (choice) {
                     case "1":
                         System.out.println("\nYou have successfully ordered:\n");
                         System.out.println(newOrder);
                         System.out.println("\nPrice: ");
-                        System.out.println(newOrder.getTotal());
+                        System.out.println(newOrder.getTotal().setScale(2));
                         ReceiptManager.createReceipt(newOrder);
                         newOrder = null;
-
                         condition = false;
+                        break;
+                    case "2":
+                        editOrder();
                         break;
                     case "0":
                         newOrder = null;
                         condition = false;
                         break;
                     default:
-                        System.out.println("Invalid input, please try again.");
+                        System.out.println("\nInvalid input, please try again.");
                         break;
                 }
             }
         } else {
-            System.out.println("Your order is empty. Please at least add" +
+            System.out.println("\nYour order is empty. Please at least add" +
                     " a drink or a side before checking out.");
         }
+    }
+
+    private static void editOrder(){
+        List<Item> items;
+        items = newOrder.getItems();
+        System.out.println("\n");
+        for (int i = 0; i < items.size(); i++) {
+            System.out.print(i + ") ");
+            System.out.print(items.get(i) + "\n\n");
+        }
+
+        System.out.println("\nPlease select the item number you'd like to remove");
+        System.out.print("Your choice: ");
+        int choice = scan.nextInt();
+        scan.nextLine();
+
+        System.out.println("\nRemoved: " + items.get(choice).toString());
+        newOrder.removeItem(choice);
     }
 
     public static Topping proteinInput(){
@@ -258,19 +334,24 @@ public class UserInterface {
         boolean condition = true;
 
         while(condition){
-            System.out.println("Please select your protein (minimum 1)");
-            System.out.println("1) Beef");
+            System.out.println("\nPlease select your protein");
+            System.out.println("\n1) Beef");
             System.out.println("2) Turkey");
             System.out.println("3) Grilled Chicken");
             System.out.println("4) Impossible (Vegan)");
             System.out.println("5) Veggie");
-            System.out.print("Your choice: ");
+            System.out.print("\nYour choice: ");
 
             String choice3 = scan.nextLine();
             switch(choice3){
                 case "1":
                     proteinInput = "Beef";
                     proteinExtra = extraInput();
+                    if(proteinExtra){
+                        System.out.println("\nAdded beef (w/ extra) to your burger.");
+                    } else{
+                        System.out.println("\nAdded beef to your burger.");
+                    }
                     condition = false;
                     break;
                 case "2":
@@ -293,8 +374,11 @@ public class UserInterface {
                     proteinExtra = extraInput();
                     condition = false;
                     break;
+                case "0":
+                    condition = false;
+                    break;
                 default:
-                    System.out.println("Invalid input, please try again.");
+                    System.out.println("\nInvalid input, please try again.");
                     break;
             }
         }
@@ -308,13 +392,13 @@ public class UserInterface {
         boolean condition = true;
 
         while(condition){
-            System.out.println("Please select your cheese");
-            System.out.println("1) American");
+            System.out.println("\nWhat kind?");
+            System.out.println("\n1) American");
             System.out.println("2) Cheddar");
             System.out.println("3) Pepperjack");
             System.out.println("4) Provolone");
             System.out.println("5) Gouda");
-            System.out.print("Your choice: ");
+            System.out.print("\nYour choice: ");
 
             String choice3 = scan.nextLine();
             switch(choice3){
@@ -344,7 +428,7 @@ public class UserInterface {
                     condition = false;
                     break;
                 default:
-                    System.out.println("Invalid input, please try again.");
+                    System.out.println("\nInvalid input, please try again.");
                     break;
             }
         }
@@ -357,10 +441,10 @@ public class UserInterface {
         boolean extra = false;
 
         while(condition){
-            System.out.println("Would you like extra?");
-            System.out.println("1) Yes");
+            System.out.println("\nWould you like extra?");
+            System.out.println("\n1) Yes");
             System.out.println("2) No");
-            System.out.print("Your choice: ");
+            System.out.print("\nYour choice: ");
 
             String choice = scan.nextLine();
 
@@ -374,7 +458,7 @@ public class UserInterface {
                     condition = false;
                     break;
                 default:
-                    System.out.println("Invalid input, please try again.");
+                    System.out.println("\nInvalid input, please try again.");
                     break;
             }
         }
@@ -387,14 +471,14 @@ public class UserInterface {
         String bunType = "";
 
         while(condition){
-            System.out.println("Please select your bun type");
+            System.out.println("\nPlease select your bun type");
             System.out.println("1) Kaiser");
             System.out.println("2) Sesame");
             System.out.println("3) Potato");
             System.out.println("4) Texas Toast");
             System.out.println("5) Pretzel");
             System.out.println("6) Gluten Free");
-            System.out.print("Your Choice: ");
+            System.out.print("\nYour Choice: ");
 
             String choice = scan.nextLine();
             switch (choice){
@@ -423,7 +507,7 @@ public class UserInterface {
                     condition = false;
                     break;
                 default:
-                    System.out.println("Invalid input, please try again.");
+                    System.out.println("\nInvalid input, please try again.");
                     break;
             }
         }
@@ -435,11 +519,11 @@ public class UserInterface {
         int numOfSliders = 0;
 
         while(condition){
-            System.out.println("How many sliders would you like? (1 / 2 / 3)");
-            System.out.println("1) One slider");
+            System.out.println("\nHow many sliders would you like? (1 / 2 / 3)");
+            System.out.println("\n1) One slider");
             System.out.println("2) Two sliders");
             System.out.println("3) Three sliders");
-            System.out.print("Your choice: ");
+            System.out.print("\nYour choice: ");
 
             String choice2 = scan.nextLine();
 
@@ -457,7 +541,7 @@ public class UserInterface {
                     condition = false;
                     break;
                 default:
-                    System.out.println("Invalid input, please try again.");
+                    System.out.println("\nInvalid input, please try again.");
                     break;
             }
         }
@@ -468,11 +552,12 @@ public class UserInterface {
         burger.addTopping(proteinInput());
 
         boolean condition = true;
+
         while(condition){
-            System.out.println("Would you like to add another protein?");
-            System.out.println("1) Yes");
+            System.out.println("\nWould you like to add another protein?");
+            System.out.println("\n1) Yes");
             System.out.println("2) No");
-            System.out.print("Your choice: ");
+            System.out.print("\nYour choice: ");
 
             String choice3 = scan.nextLine();
             switch (choice3){
@@ -483,7 +568,7 @@ public class UserInterface {
                     condition = false;
                     break;
                 default:
-                    System.out.println("Invalid input, please try again.");
+                    System.out.println("\nInvalid input, please try again.");
                     break;
             }
         }
@@ -493,10 +578,10 @@ public class UserInterface {
 
         boolean condition = true;
         while (condition) {
-            System.out.println("Would you like to add cheese?");
-            System.out.println("1) Yes");
+            System.out.println("\nCheeeeeeeese?");
+            System.out.println("\n1) Yes");
             System.out.println("2) No");
-            System.out.print("Your choice: ");
+            System.out.print("\nYour choice: ");
 
             String choice = scan.nextLine();
 
@@ -508,7 +593,7 @@ public class UserInterface {
                     condition = false;
                     break;
                 default:
-                    System.out.println("Invalid input, please try again.");
+                    System.out.println("\nInvalid input, please try again.");
                     break;
             }
         }
@@ -519,8 +604,8 @@ public class UserInterface {
         String name;
 
         while(condition){
-            System.out.println("Please select the topping you'd like to add");
-            System.out.println("1) Lettuce");
+            System.out.println("\nToppings?");
+            System.out.println("\n1) Lettuce");
             System.out.println("2) Tomato");
             System.out.println("3) Onions");
             System.out.println("4) Mushrooms");
@@ -528,8 +613,8 @@ public class UserInterface {
             System.out.println("6) Jalapenos");
             System.out.println("7) Spinach");
             System.out.println("8) Bell Peppers");
-            System.out.println("0) None");
-            System.out.print("Your choice: ");
+            System.out.println("\n0) Done");
+            System.out.print("\nYour choice: ");
 
             String choice = scan.nextLine();
 
@@ -578,7 +663,7 @@ public class UserInterface {
                     condition = false;
                     break;
                 default:
-                    System.out.println("Invalid input, please try again.");
+                    System.out.println("\nInvalid input, please try again.");
                     break;
             }
         }
@@ -589,15 +674,15 @@ public class UserInterface {
         String name;
 
         while(condition){
-            System.out.println("Please select the sauce you'd like to add");
-            System.out.println("1) Ketchup");
+            System.out.println("\nLet's Get Sauced!");
+            System.out.println("\n1) Ketchup");
             System.out.println("2) Mustard");
             System.out.println("3) Mayo");
             System.out.println("4) BBQ Sauce");
             System.out.println("5) Buffalo");
             System.out.println("6) Ranch");
-            System.out.println("0) None");
-            System.out.print("Your choice: ");
+            System.out.println("\n0) Done");
+            System.out.print("\nYour choice: ");
 
             String choice = scan.nextLine();
 
@@ -636,7 +721,7 @@ public class UserInterface {
                     condition = false;
                     break;
                 default:
-                    System.out.println("Invalid input, please try again.");
+                    System.out.println("\nInvalid input, please try again.");
                     break;
             }
         }
@@ -647,10 +732,10 @@ public class UserInterface {
         boolean wellDone = false;
 
         while(condition){
-            System.out.println("Would you like your burger well done?");
-            System.out.println("1) Yes");
+            System.out.println("\nWould you like your burger well done?");
+            System.out.println("\n1) Yes");
             System.out.println("2) No");
-            System.out.print("Your choice: ");
+            System.out.print("\nYour choice: ");
 
             String choice = scan.nextLine();
 
@@ -664,7 +749,7 @@ public class UserInterface {
                     condition = false;
                     break;
                 default:
-                    System.out.println("Invalid input, please try again.");
+                    System.out.println("\nInvalid input, please try again.");
                     break;
             }
         }

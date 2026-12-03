@@ -34,6 +34,7 @@ public class ReceiptManager {
             writer.newLine();
             writer.write("================================\n");
             writer.write("Thank you for getting Stack'd!\n");
+            writer.flush();
 
         } catch (IOException e) {
             System.out.println("Error creating receipt: " + e.getMessage());

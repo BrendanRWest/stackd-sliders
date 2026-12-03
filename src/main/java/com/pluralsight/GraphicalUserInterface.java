@@ -8,17 +8,15 @@ import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.Label;
+import javafx.scene.control.*;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.Priority;
 
 public class GraphicalUserInterface extends Application {
 
@@ -26,6 +24,9 @@ public class GraphicalUserInterface extends Application {
     private Order newOrder;
     private BorderPane orderLayout;
     private Label cartTotal;
+    private VBox cartItems;
+    private Button checkoutButton;
+    private int orderNumber = 1;
 
     @Override
     public void start(Stage stage) {
@@ -124,29 +125,48 @@ public class GraphicalUserInterface extends Application {
 
         cartTotal = new Label("Total: $0.00");
 
-        Button checkoutButton = new Button("Checkout");
+        checkoutButton = new Button("Checkout");
 
         checkoutButton.setOnAction(event -> {
             checkoutMenu();
         });
 
+        cartItems = new VBox(10);
+
+        ScrollPane cartScroll = new ScrollPane(cartItems);
+
+        cartScroll.setFitToWidth(true);
+        cartScroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+
+        VBox.setVgrow(cartScroll, Priority.ALWAYS);
+
         VBox cart = new VBox(15);
 
         cart.setPadding(new Insets(20));
-        cart.setPrefWidth(250);
+        cart.setPrefWidth(290);
 
         cart.getChildren().addAll(
                 cartTitle,
+                cartScroll,
                 cartTotal,
                 checkoutButton
         );
 
+        cartTitle.getStyleClass().add("cart-title");
+        cartTotal.getStyleClass().add("cart-total");
+        cartScroll.getStyleClass().add("cart-scroll");
+
+        checkoutButton.getStyleClass().add("confirm-button");
+        checkoutButton.setMaxWidth(Double.MAX_VALUE);
+
+        updateCart();
         orderLayout.setRight(cart);
 
 
         // Footer
 
         Button cancelButton = new Button("Cancel Order");
+        cancelButton.getStyleClass().add("cancel-button");
 
         HBox footer = new HBox(15);
 
@@ -195,6 +215,36 @@ public class GraphicalUserInterface extends Application {
         Label title = new Label("Your Receipt");
         title.getStyleClass().add("title");
 
+        Button confirm = new Button("Place Order");
+        Button back = new Button("Add Another Item");
+
+        confirm.getStyleClass().add("confirm-button");
+
+        confirm.setPrefWidth(200);
+        back.setPrefWidth(200);
+
+        back.setOnAction(event -> {
+            showBurgerMenu();
+        });
+
+        confirm.setOnAction(event -> {
+            ReceiptManager.createReceipt(newOrder);
+
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+
+            alert.setTitle("Order Successful");
+            alert.setHeaderText("Order #" + orderNumber);
+            alert.setContentText(
+                    "Your order is being prepared"
+            );
+            orderNumber += 1;
+
+            alert.showAndWait();
+
+            newOrder = null;
+            showHomeScreen();
+        });
+
         TextArea orderSummary = new TextArea();
         orderSummary.setEditable(false);
         orderSummary.setText(newOrder.toString());
@@ -212,7 +262,7 @@ public class GraphicalUserInterface extends Application {
         content.setAlignment(Pos.CENTER);
         content.setPadding(new Insets(20));
 
-        content.getChildren().addAll(title, order);
+        content.getChildren().addAll(title, order, confirm, back);
 
         orderLayout.setCenter(content);
     }
@@ -223,6 +273,7 @@ public class GraphicalUserInterface extends Application {
         Label title = new Label("Build Your Burger");
         title.getStyleClass().add("title");
         Label burgerPrice = new Label("Burger Price: $0.00");
+        burgerPrice.getStyleClass().add("burger-price");
 
         Label singleName = new Label("The Single");
         Label singlePrice = new Label("Starting at $4.50");
@@ -342,6 +393,7 @@ public class GraphicalUserInterface extends Application {
         title.getStyleClass().add("title");
 
         Label burgerPrice = new Label("");
+        burgerPrice.getStyleClass().add("burger-price");
 
         if(numOfSliders == 1){
             burgerPrice.setText("Burger Price: $4.50");
@@ -416,6 +468,8 @@ public class GraphicalUserInterface extends Application {
         Label burgerPrice = new Label("Burger Price: " +
                 "$" + newBurger.getPrice().setScale(2));
 
+        burgerPrice.getStyleClass().add("burger-price");
+
         CheckBox beef = new CheckBox("Beef");
         CheckBox turkey = new CheckBox("Turkey");
         CheckBox chicken = new CheckBox("Grilled Chicken");
@@ -435,16 +489,19 @@ public class GraphicalUserInterface extends Application {
         chickenExtra.setDisable(true);
         impossibleExtra.setDisable(true);
         veggieExtra.setDisable(true);
+        next.setDisable(true);
 
         beef.setOnAction(event -> {
             if(beef.isSelected()){
                 beefExtra.setDisable(false);
                 beefExtra.setSelected(false);
+                next.setDisable(false);
             }
 
             if(!beef.isSelected()){
                 beefExtra.setDisable(true);
                 beefExtra.setSelected(false);
+                next.setDisable(true);
             }
         });
 
@@ -452,11 +509,13 @@ public class GraphicalUserInterface extends Application {
             if(turkey.isSelected()){
                 turkeyExtra.setDisable(false);
                 turkeyExtra.setSelected(false);
+                next.setDisable(false);
             }
 
             if(!turkey.isSelected()){
                 turkeyExtra.setDisable(true);
                 turkeyExtra.setSelected(false);
+                next.setDisable(true);
             }
         });
 
@@ -464,11 +523,13 @@ public class GraphicalUserInterface extends Application {
             if(chicken.isSelected()){
                 chickenExtra.setDisable(false);
                 chickenExtra.setSelected(false);
+                next.setDisable(false);
             }
 
             if(!chicken.isSelected()){
                 chickenExtra.setDisable(true);
                 chickenExtra.setSelected(false);
+                next.setDisable(true);
             }
         });
 
@@ -476,11 +537,13 @@ public class GraphicalUserInterface extends Application {
             if(impossible.isSelected()){
                 impossibleExtra.setDisable(false);
                 impossibleExtra.setSelected(false);
+                next.setDisable(false);
             }
 
             if(!impossible.isSelected()){
                 impossibleExtra.setDisable(true);
                 impossibleExtra.setSelected(false);
+                next.setDisable(true);
             }
         });
 
@@ -488,11 +551,13 @@ public class GraphicalUserInterface extends Application {
             if(veggie.isSelected()){
                 veggieExtra.setDisable(false);
                 veggieExtra.setSelected(false);
+                next.setDisable(false);
             }
 
             if(!veggie.isSelected()){
                 veggieExtra.setDisable(true);
                 veggieExtra.setSelected(false);
+                next.setDisable(true);
             }
         });
 
@@ -565,6 +630,8 @@ public class GraphicalUserInterface extends Application {
 
         Label burgerPrice = new Label("Burger Price: " +
                 "$" + newBurger.getPrice().setScale(2));
+
+        burgerPrice.getStyleClass().add("burger-price");
 
         CheckBox american = new CheckBox("American");
         CheckBox cheddar = new CheckBox("Cheddar");
@@ -714,6 +781,8 @@ public class GraphicalUserInterface extends Application {
             Label burgerPrice = new Label("Burger Price: " +
                     "$" + newBurger.getPrice().setScale(2));
 
+            burgerPrice.getStyleClass().add("burger-price");
+
             CheckBox lettuce = new CheckBox("Lettuce");
             CheckBox tomato = new CheckBox("Tomato");
             CheckBox onions = new CheckBox("Onions");
@@ -801,6 +870,8 @@ public class GraphicalUserInterface extends Application {
             Label burgerPrice = new Label("Burger Price: " +
                     "$" + newBurger.getPrice().setScale(2));
 
+            burgerPrice.getStyleClass().add("burger-price");
+
             CheckBox ketchup = new CheckBox("Ketchup");
             CheckBox mustard = new CheckBox("Mustard");
             CheckBox mayo = new CheckBox("Mayo");
@@ -874,6 +945,8 @@ public class GraphicalUserInterface extends Application {
             Label burgerPrice = new Label("Burger Price: " +
                     "$" + newBurger.getPrice().setScale(2));
 
+            burgerPrice.getStyleClass().add("burger-price");
+
             Button yes = new Button("Yes");
             Button no = new Button("No");
 
@@ -908,6 +981,8 @@ public class GraphicalUserInterface extends Application {
 
             Label burgerPrice = new Label("Burger Price: $" + newBurger.getPrice()
                     .setScale(2));
+
+            burgerPrice.getStyleClass().add("burger-price");
 
             Button confirm = new Button("Confirm");
             Button cancel = new Button("Cancel");
@@ -1128,6 +1203,37 @@ public class GraphicalUserInterface extends Application {
 
     // Update cart
     private void updateCart() {
+
+        cartItems.getChildren().clear();
+        for (int i = 0; i < newOrder.getItems().size(); i++) {
+
+            int index = i;
+            Label itemDetails = new Label(newOrder.getItems().get(i).toString());
+            itemDetails.setWrapText(true);
+
+            Button remove = new Button("Remove");
+
+            remove.getStyleClass().add("remove-button");
+
+            remove.setOnAction(event -> {
+                newOrder.removeItem(index);
+                updateCart();
+            });
+
+            VBox itemCard = new VBox(5);
+            itemCard.getChildren().addAll(itemDetails, remove);
+
+            itemCard.getStyleClass().add("cart-item");
+
+            cartItems.getChildren().add(itemCard);
+        }
+
+        if (newOrder.isEmpty()) {
+            Label emptyCart = new Label("Your cart is empty.");
+            cartItems.getChildren().add(emptyCart);
+        }
+
+        checkoutButton.setDisable(newOrder.isEmpty());
 
         cartTotal.setText(
                 String.format("Total: $%.2f", newOrder.getTotal())

@@ -5,9 +5,13 @@
     -fx-font-size: 15px;
 }
 
-.brand-title {
+.label.brand-title {
     -fx-font-size: 42px;
     -fx-font-weight: bold;
+    -fx-text-fill: #242424;
+}
+
+.header .brand-title {
     -fx-text-fill: white;
 }
 
@@ -78,6 +82,17 @@
     -fx-opacity: 0.45;
 }
 
+.button.remove-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #974A2D;
+    -fx-font-size: 12px;
+    -fx-padding: 4px 8px;
+}
+
+.button.remove-button:hover {
+    -fx-background-color: #E8E0D3;
+}
+
 .check-box {
     -fx-font-size: 17px;
     -fx-text-fill: #242424;
@@ -122,4 +137,47 @@
 .product-price {
     -fx-font-size: 14px;
     -fx-text-fill: #77634D;
+}
+
+.cart-item {
+    -fx-background-color: #F4EFE6;
+    -fx-background-radius: 8px;
+    -fx-padding: 12px;
+    -fx-spacing: 6px;
+}
+
+.cart-item .label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #242424;
+}
+
+.cart-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.cart-total {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.cart-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-padding: 0;
+}
+
+.cart-scroll .viewport {
+    -fx-background-color: transparent;
+}
+
+.label.burger-price {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #242424;
+    -fx-background-color: white;
+    -fx-background-radius: 10px;
+    -fx-border-color: #DED8CE;
+    -fx-border-radius: 10px;
+    -fx-padding: 12px 24px;
 }
