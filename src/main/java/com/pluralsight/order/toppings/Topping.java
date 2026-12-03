@@ -1,4 +1,4 @@
-package com.pluralsight.order;
+package com.pluralsight.order.toppings;
 
 import java.math.BigDecimal;
 

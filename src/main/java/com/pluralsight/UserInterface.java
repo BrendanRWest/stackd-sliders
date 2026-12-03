@@ -1,5 +1,6 @@
 package com.pluralsight;
 import com.pluralsight.order.*;
+import com.pluralsight.order.toppings.*;
 
 import java.util.List;
 import java.util.Scanner;
@@ -64,8 +65,9 @@ public class UserInterface {
                         displayAddSideMenu();
                         break;
                     case "4":
-                        displayCheckoutMenu();
-                        condition = false;
+                        if(displayCheckoutMenu()){
+                            condition = false;
+                        }
                         break;
                     case "0":
                         newOrder = null;
@@ -81,37 +83,113 @@ public class UserInterface {
 
     public static void displayAddBurgerMenu(){
 
-        String bunType = bunType();
-        int numOfSliders = numOfSlidersInput();
+        boolean nonSignature = true;
 
-        Burger newBurger = new Burger(numOfSliders, bunType);
-
-        addProtein(newBurger);
-        addCheese(newBurger);
-        addRegularTopping(newBurger);
-        addSauce(newBurger);
-        newBurger.setWellDone(wellDoneInput());
-
-        System.out.println("\nYour burger:\n");
-        System.out.println(newBurger);
-        System.out.println("\nIs everything correct?");
-        System.out.println("\n1) Yes, confirm and add to order");
-        System.out.println("2) Cancel burger order");
+        System.out.println("\n1) Choose a Signature Burger");
+        System.out.println("2) Create a Custom Burger");
         System.out.print("\nYour choice: ");
+        String selection = scan.nextLine();
 
-        String choice = scan.nextLine();
-        switch(choice){
+        switch(selection){
             case "1":
-                newOrder.addItem(newBurger);
-                System.out.println("\nYour burger has been added to your order!");
+                signatureBurgerMenu();
+                nonSignature = false;
                 break;
             case "2":
-                System.out.println("Burger order canceled.");
                 break;
             default:
-                System.out.println("Invalid input, please try again.");
-                break;
+                System.out.println("\nInvalid input, please try again.");
         }
+
+        if(nonSignature){
+            String bunType = bunType();
+            int numOfSliders = numOfSlidersInput();
+
+            Burger newBurger = new Burger(numOfSliders, bunType);
+
+            addProtein(newBurger);
+            addCheese(newBurger);
+            addRegularTopping(newBurger);
+            addSauce(newBurger);
+            newBurger.setWellDone(wellDoneInput());
+
+            System.out.println("\nYour burger:\n");
+            System.out.println(newBurger);
+            System.out.println("\nIs everything correct?");
+            System.out.println("\n1) Yes, confirm and add to order");
+            System.out.println("2) Cancel burger order");
+            System.out.print("\nYour choice: ");
+
+            String choice = scan.nextLine();
+            switch(choice){
+                case "1":
+                    newOrder.addItem(newBurger);
+                    System.out.println("\nYour burger has been added to your order!");
+                    break;
+                case "2":
+                    System.out.println("Burger order canceled.");
+                    break;
+                default:
+                    System.out.println("Invalid input, please try again.");
+                    break;
+            }
+        }
+
+    }
+
+    public static void signatureBurgerMenu(){
+
+        System.out.println("\nAll signature burgers come with one slice of american," +
+                " lettuce, tomato, pickles, ketchup" +
+                " and mustard.");
+        System.out.println("\nYou get to select the number of sliders, protein (beef, " +
+                "turkey, or chicken), and your bun type.");
+
+        int numOfSliders = numOfSlidersInput();
+        String bunType = bunType();
+
+        boolean condition = true;
+        while(condition){
+            System.out.println("\nPlease select your signature burger");
+            System.out.println("\n1) Beefington (Beef)");
+            System.out.println("2) Turkington (Turkey)");
+            System.out.println("3) Chickington (Grilled Chicken)");
+            System.out.print("\n Your choice: ");
+
+            String choice = scan.nextLine();
+            switch (choice){
+                case "1":
+                    Burger signatureBurger = new SignatureBurger(numOfSliders, bunType, "Beef");
+                    newOrder.addItem(signatureBurger);
+                    System.out.println("\nSuccessfully added the Beefington Burger to your order");
+                    System.out.println("\n" + signatureBurger);
+                    System.out.println("\n Price: " + signatureBurger.getPrice());
+                    condition = false;
+                    break;
+                case "2":
+                    signatureBurger = new SignatureBurger(numOfSliders, bunType, "Turkey");
+                    newOrder.addItem(signatureBurger);
+                    System.out.println("\nSuccessfully added the Turkington Burger to your order");
+                    System.out.println("\n" + signatureBurger);
+                    System.out.println("\n Price: " + signatureBurger.getPrice());
+                    condition = false;
+                    break;
+                case "3":
+                    signatureBurger = new SignatureBurger(numOfSliders, bunType, "Grilled Chicken");
+                    newOrder.addItem(signatureBurger);
+                    System.out.println("\nSuccessfully added the Chickington Burger to your order");
+                    System.out.println("\n" + signatureBurger);
+                    System.out.println("\n Price: " + signatureBurger.getPrice());
+                    condition = false;
+                    break;
+                default:
+                    System.out.println("Invalid input, please try again.");
+                    break;
+            }
+        }
+
+
+
     }
 
     public static void displayAddDrinkMenu(){
@@ -266,8 +344,9 @@ public class UserInterface {
         }
     }
 
-    public static void displayCheckoutMenu() {
+    public static boolean displayCheckoutMenu() {
         boolean condition = true;
+        boolean returnValue = true;
 
         if (!newOrder.isEmpty()) {
             while (condition) {
@@ -276,7 +355,8 @@ public class UserInterface {
 
                 System.out.println("\nCheck out?");
                 System.out.println("\n1) Confirm");
-                System.out.println("2) Edit Order");
+                System.out.println("2) Remove Items");
+                System.out.println("3) Add More Items");
                 System.out.println("0) Cancel Order");
                 System.out.print("\nYour choice: ");
 
@@ -293,7 +373,15 @@ public class UserInterface {
                         condition = false;
                         break;
                     case "2":
-                        editOrder();
+                        editOrderRemove();
+                        if(newOrder.isEmpty()){
+                            System.out.println("\nYour order is now empty.");
+                            condition = false;
+                        }
+                        break;
+                    case "3":
+                        returnValue = false;
+                        condition = false;
                         break;
                     case "0":
                         newOrder = null;
@@ -308,24 +396,31 @@ public class UserInterface {
             System.out.println("\nYour order is empty. Please at least add" +
                     " a drink or a side before checking out.");
         }
+        return returnValue;
     }
 
-    private static void editOrder(){
-        List<Item> items;
-        items = newOrder.getItems();
-        System.out.println("\n");
-        for (int i = 0; i < items.size(); i++) {
-            System.out.print(i + ") ");
-            System.out.print(items.get(i) + "\n\n");
+    private static void editOrderRemove(){
+
+        if(!newOrder.isEmpty()){
+            List<Item> items;
+            items = newOrder.getItems();
+            System.out.println("\n");
+            for (int i = 0; i < items.size(); i++) {
+                System.out.print(i + ") ");
+                System.out.print(items.get(i) + "\n\n");
+            }
+
+            System.out.println("\nPlease select the item number you'd like to remove");
+            System.out.print("Your choice: ");
+            int choice = scan.nextInt();
+            scan.nextLine();
+
+            System.out.println("\nRemoved: " + items.get(choice).toString());
+            newOrder.removeItem(choice);
+        } else {
+            System.out.println("\nYour order is already empty");
         }
 
-        System.out.println("\nPlease select the item number you'd like to remove");
-        System.out.print("Your choice: ");
-        int choice = scan.nextInt();
-        scan.nextLine();
-
-        System.out.println("\nRemoved: " + items.get(choice).toString());
-        newOrder.removeItem(choice);
     }
 
     public static Topping proteinInput(){
@@ -357,24 +452,41 @@ public class UserInterface {
                 case "2":
                     proteinInput = "Turkey";
                     proteinExtra = extraInput();
+                    if(proteinExtra){
+                        System.out.println("\nAdded turkey (w/ extra) to your burger.");
+                    } else{
+                        System.out.println("\nAdded turkey to your burger.");
+                    }
                     condition = false;
                     break;
                 case "3":
                     proteinInput = "Grilled Chicken";
                     proteinExtra = extraInput();
+                    if(proteinExtra){
+                        System.out.println("\nAdded grilled chicken (w/ extra) to your burger.");
+                    } else{
+                        System.out.println("\nAdded grilled chicken to your burger.");
+                    }
                     condition = false;
                     break;
                 case "4":
                     proteinInput = "Impossible";
                     proteinExtra = extraInput();
+                    if(proteinExtra){
+                        System.out.println("\nAdded impossible (w/ extra) to your burger.");
+                    } else{
+                        System.out.println("\nAdded impossible to your burger.");
+                    }
                     condition = false;
                     break;
                 case "5":
                     proteinInput = "Veggie";
                     proteinExtra = extraInput();
-                    condition = false;
-                    break;
-                case "0":
+                    if(proteinExtra){
+                        System.out.println("\nAdded veggie (w/ extra) to your burger.");
+                    } else{
+                        System.out.println("\nAdded veggie to your burger.");
+                    }
                     condition = false;
                     break;
                 default:
@@ -405,26 +517,51 @@ public class UserInterface {
                 case "1":
                     cheeseInput = "American";
                     cheeseExtra = extraInput();
+                    if(cheeseExtra){
+                        System.out.println("\nAdded american (w/ extra) to your burger.");
+                    } else{
+                        System.out.println("\nAdded american to your burger.");
+                    }
                     condition = false;
                     break;
                 case "2":
                     cheeseInput = "Cheddar";
                     cheeseExtra = extraInput();
+                    if(cheeseExtra){
+                        System.out.println("\nAdded cheddar (w/ extra) to your burger.");
+                    } else{
+                        System.out.println("\nAdded cheddar to your burger.");
+                    }
                     condition = false;
                     break;
                 case "3":
                     cheeseInput = "Pepperjack";
                     cheeseExtra = extraInput();
+                    if(cheeseExtra){
+                        System.out.println("\nAdded pepperjack (w/ extra) to your burger.");
+                    } else{
+                        System.out.println("\nAdded pepperjack to your burger.");
+                    }
                     condition = false;
                     break;
                 case "4":
                     cheeseInput = "Provolone";
                     cheeseExtra = extraInput();
+                    if(cheeseExtra){
+                        System.out.println("\nAdded provolone (w/ extra) to your burger.");
+                    } else{
+                        System.out.println("\nAdded provolone to your burger.");
+                    }
                     condition = false;
                     break;
                 case "5":
                     cheeseInput = "Gouda";
                     cheeseExtra = extraInput();
+                    if(cheeseExtra){
+                        System.out.println("\nAdded gouda (w/ extra) to your burger.");
+                    } else{
+                        System.out.println("\nAdded gouda to your burger.");
+                    }
                     condition = false;
                     break;
                 default:
@@ -472,38 +609,38 @@ public class UserInterface {
 
         while(condition){
             System.out.println("\nPlease select your bun type");
-            System.out.println("1) Kaiser");
+            System.out.println("\n1) Kaiser");
             System.out.println("2) Sesame");
             System.out.println("3) Potato");
-            System.out.println("4) Texas Toast");
-            System.out.println("5) Pretzel");
-            System.out.println("6) Gluten Free");
+            System.out.println("4) Pretzel");
+            System.out.println("5) Gluten Free");
             System.out.print("\nYour Choice: ");
 
             String choice = scan.nextLine();
             switch (choice){
                 case "1":
                     bunType = "Kaiser";
+                    System.out.println("\nYou selected a kaiser bun");
                     condition = false;
                     break;
                 case "2":
                     bunType = "Sesame";
+                    System.out.println("\nYou selected a sesame bun");
                     condition = false;
                     break;
                 case "3":
                     bunType = "Potato";
+                    System.out.println("\nYou selected a potato bun");
                     condition = false;
                     break;
                 case "4":
-                    bunType = "Texas Toast";
+                    bunType = "Pretzel";
+                    System.out.println("\nYou selected a pretzel bun");
                     condition = false;
                     break;
                 case "5":
-                    bunType = "Pretzel";
-                    condition = false;
-                    break;
-                case "6":
                     bunType = "Gluten Free";
+                    System.out.println("\nYou selected a gluten free bun");
                     condition = false;
                     break;
                 default:
@@ -530,14 +667,17 @@ public class UserInterface {
             switch(choice2){
                 case "1":
                     numOfSliders = 1;
+                    System.out.println("\nYou selected 1 slider");
                     condition = false;
                     break;
                 case "2":
                     numOfSliders = 2;
+                    System.out.println("\nYou selected 2 sliders");
                     condition = false;
                     break;
                 case "3":
                     numOfSliders = 3;
+                    System.out.println("\nYou selected 3 sliders");
                     condition = false;
                     break;
                 default:
@@ -621,41 +761,49 @@ public class UserInterface {
             switch(choice){
                 case "1":
                     name = "Lettuce";
+                    System.out.println("\nAdded lettuce to your burger.");
                     Topping regTopping = new RegularTopping(name);
                     burger.addTopping(regTopping);
                     break;
                 case "2":
                     name = "Tomato";
+                    System.out.println("\nAdded tomato to your burger.");
                     regTopping = new RegularTopping(name);
                     burger.addTopping(regTopping);
                     break;
                 case "3":
                     name = "Onions";
+                    System.out.println("\nAdded onions to your burger.");
                     regTopping = new RegularTopping(name);
                     burger.addTopping(regTopping);
                     break;
                 case "4":
                     name = "Mushrooms";
+                    System.out.println("\nAdded mushrooms to your burger.");
                     regTopping = new RegularTopping(name);
                     burger.addTopping(regTopping);
                     break;
                 case "5":
                     name = "Pickles";
+                    System.out.println("\nAdded pickles to your burger.");
                     regTopping = new RegularTopping(name);
                     burger.addTopping(regTopping);
                     break;
                 case "6":
                     name = "Jalapenos";
+                    System.out.println("\nAdded jalapenos to your burger.");
                     regTopping = new RegularTopping(name);
                     burger.addTopping(regTopping);
                     break;
                 case "7":
                     name = "Spinach";
+                    System.out.println("\nAdded spinach to your burger.");
                     regTopping = new RegularTopping(name);
                     burger.addTopping(regTopping);
                     break;
                 case "8":
                     name = "Bell Peppers";
+                    System.out.println("\nAdded bell peppers to your burger.");
                     regTopping = new RegularTopping(name);
                     burger.addTopping(regTopping);
                     break;
@@ -689,31 +837,37 @@ public class UserInterface {
             switch(choice){
                 case "1":
                     name = "Ketchup";
+                    System.out.println("\nAdded ketchup to your burger.");
                     Topping sauce = new Sauce(name);
                     burger.addTopping(sauce);
                     break;
                 case "2":
                     name = "Mustard";
+                    System.out.println("\nAdded mustard to your burger.");
                     sauce = new Sauce(name);
                     burger.addTopping(sauce);
                     break;
                 case "3":
                     name = "Mayo";
+                    System.out.println("\nAdded mayo to your burger.");
                     sauce = new Sauce(name);
                     burger.addTopping(sauce);
                     break;
                 case "4":
                     name = "BBQ Sauce";
+                    System.out.println("\nAdded bbq sauce to your burger.");
                     sauce = new Sauce(name);
                     burger.addTopping(sauce);
                     break;
                 case "5":
                     name = "Buffalo";
+                    System.out.println("\nAdded buffalo to your burger.");
                     sauce = new Sauce(name);
                     burger.addTopping(sauce);
                     break;
                 case "6":
                     name = "Ranch";
+                    System.out.println("\nAdded ranch to your burger.");
                     sauce = new Sauce(name);
                     burger.addTopping(sauce);
                     break;

@@ -1,10 +1,10 @@
-package com.pluralsight.order;
+package com.pluralsight.order.toppings;
 
 import java.math.BigDecimal;
 
-public class RegularTopping extends Topping{
+public class Sauce extends Topping{
 
-    public RegularTopping(String name) {
+    public Sauce(String name) {
         super(name);
     }
 

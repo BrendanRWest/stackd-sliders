@@ -1,4 +1,4 @@
-package com.pluralsight.order;
+package com.pluralsight.order.toppings;
 
 public abstract class PremiumTopping extends Topping{
 
