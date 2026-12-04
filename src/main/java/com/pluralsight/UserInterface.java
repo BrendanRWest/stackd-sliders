@@ -4,6 +4,8 @@ import com.pluralsight.order.toppings.*;
 
 import java.util.List;
 import java.util.Scanner;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 
 public class UserInterface {
     private static Order newOrder;
@@ -240,6 +242,17 @@ public class UserInterface {
                     break;
             }
         }
+
+        if (drinkType.isEmpty()) {
+            return;
+        }
+
+        if (drinkType.equals("Beer") || drinkType.equals("Cocktail")) {
+            if (!ageVerification()) {
+                return;
+            }
+        }
+
         boolean created = false;
         while(condition2){
             System.out.println("\nWhat size of drink would you like?");
@@ -908,5 +921,39 @@ public class UserInterface {
             }
         }
         return wellDone;
+    }
+    private static boolean ageVerification(){
+        while (true) {
+
+            System.out.println("\n--- Age Verification ---");
+            System.out.println("You must be 21 or older to order alcohol.");
+            System.out.print("Enter your DOB (YYYY-MM-DD) or 0 to cancel: ");
+
+            String input = scan.nextLine();
+
+            if (input.equals("0")) {
+                return false;
+            }
+
+            try {
+                LocalDate dob = LocalDate.parse(input);
+
+                if (dob.isAfter(LocalDate.now())) {
+                    System.out.println("\nInvalid date of birth.");
+                    continue;
+                }
+
+                if (AgeVerification.isLegalAge(dob)) {
+                    System.out.println("\nWow, you're old!");
+                    return true;
+                }
+
+                System.out.println("\nYou must be 21 or older to order booze");
+                return false;
+
+            } catch (DateTimeParseException e) {
+                System.out.println("\nInvalid date. Please try again.");
+            }
+        }
     }
 }

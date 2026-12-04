@@ -311,7 +311,7 @@ public class GraphicalUserInterface extends Application {
         turkeyName.getStyleClass().add("product-name");
         turkeyPrice.getStyleClass().add("product-price");
 
-        Label chickenName = new Label("Signature Beef");
+        Label chickenName = new Label("Signature Chicken");
 
         Label chickenPrice = new Label(
                 String.format(
@@ -1230,11 +1230,11 @@ public class GraphicalUserInterface extends Application {
         });
 
         beer.setOnAction(event -> {
-            drinkSizeMenu("Beer");
+            ageVerification("Beer");
         });
 
         cocktail.setOnAction(event -> {
-            drinkSizeMenu("Cocktail");
+            ageVerification("Cocktail");
         });
 
         soda.setPrefSize(180, 100);
@@ -1434,6 +1434,57 @@ public class GraphicalUserInterface extends Application {
         cartTotal.setText(
                 String.format("Total: $%.2f", newOrder.getTotal())
         );
+    }
+
+    private void ageVerification(String drinkType) {
+
+        Label title = new Label("Age Verification");
+        title.getStyleClass().add("title");
+
+        Label instructions = new Label(
+                "You must be 21 or older to order alcohol."
+        );
+
+        DatePicker dob = new DatePicker();
+        dob.setPromptText("Date of Birth");
+        dob.setEditable(false);
+
+        Label message = new Label();
+
+        Button verify = new Button("Verify Age");
+        Button cancel = new Button("Cancel");
+
+        verify.getStyleClass().add("confirm-button");
+        cancel.getStyleClass().add("cancel-button");
+
+        verify.setOnAction(event -> {
+
+            if (dob.getValue() == null) {
+                message.setText("Please select your date of birth.");
+                return;
+            }
+
+            if (AgeVerification.isLegalAge(dob.getValue())) {
+                drinkSizeMenu(drinkType);
+            } else {
+                message.setText("You must be 21 or older.");
+            }
+        });
+
+        cancel.setOnAction(event -> {
+            showDrinkMenu();
+        });
+
+        VBox content = new VBox(20);
+
+        content.setAlignment(Pos.CENTER);
+        content.setPadding(new Insets(20));
+
+        content.getChildren().addAll(
+                title, instructions, dob, verify, cancel, message
+        );
+
+        orderLayout.setCenter(content);
     }
 
     // Main
