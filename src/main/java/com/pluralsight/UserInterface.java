@@ -20,7 +20,7 @@ public class UserInterface {
         displayHomeMenu();
     }
 
-    public static void displayHomeMenu() {
+    private static void displayHomeMenu() {
         displayBanner();
 
         boolean condition = true;
@@ -50,7 +50,7 @@ public class UserInterface {
 
     }
 
-    public static void displayOrderMenu() {
+    private static void displayOrderMenu() {
         printHeader("GET STACK'D");
 
         System.out.printf(
@@ -97,7 +97,7 @@ public class UserInterface {
 
     }
 
-    public static void displayAddBurgerMenu() {
+    private static void displayAddBurgerMenu() {
         printHeader("HAVE IT YOUR WAY");
         boolean nonSignature = true;
 
@@ -155,7 +155,7 @@ public class UserInterface {
 
     }
 
-    public static void signatureBurgerMenu() {
+    private static void signatureBurgerMenu() {
         printHeader("THE SIGNATURES");
 
         boolean condition = true;
@@ -272,7 +272,7 @@ public class UserInterface {
         }
     }
 
-    public static void displayAddDrinkMenu() {
+    private static void displayAddDrinkMenu() {
         printHeader("YOU THIRSTY?");
 
         boolean condition = true;
@@ -378,7 +378,7 @@ public class UserInterface {
 
     }
 
-    public static void displayAddSideMenu() {
+    private static void displayAddSideMenu() {
         printHeader("LIL SUMN SUMN");
 
         boolean condition = true;
@@ -439,7 +439,7 @@ public class UserInterface {
         }
     }
 
-    public static boolean displayCheckoutMenu() {
+    private static boolean displayCheckoutMenu() {
         printHeader("HOW WE LOOKING?");
 
         boolean condition = true;
@@ -569,188 +569,7 @@ public class UserInterface {
         }
     }
 
-    public static Topping proteinInput(){
-        printHeader("LET'S GET STACK'N");
-
-        String proteinInput = "";
-        boolean proteinExtra = false;
-        boolean condition = true;
-
-        while(condition){
-            System.out.println("\nPlease select your protein");
-            System.out.println("\n1) Beef");
-            System.out.println("2) Turkey");
-            System.out.println("3) Grilled Chicken");
-            System.out.println("4) Impossible (Vegan)");
-            System.out.println("5) Veggie");
-            System.out.print("\nYour choice: ");
-
-            String choice3 = scan.nextLine();
-            switch(choice3){
-                case "1":
-                    proteinInput = "Beef";
-                    proteinExtra = extraInput();
-                    if(proteinExtra){
-                        System.out.println("\nAdded beef (w/ extra) to your burger.");
-                    } else{
-                        System.out.println("\nAdded beef to your burger.");
-                    }
-                    condition = false;
-                    break;
-                case "2":
-                    proteinInput = "Turkey";
-                    proteinExtra = extraInput();
-                    if(proteinExtra){
-                        System.out.println("\nAdded turkey (w/ extra) to your burger.");
-                    } else{
-                        System.out.println("\nAdded turkey to your burger.");
-                    }
-                    condition = false;
-                    break;
-                case "3":
-                    proteinInput = "Grilled Chicken";
-                    proteinExtra = extraInput();
-                    if(proteinExtra){
-                        System.out.println("\nAdded grilled chicken (w/ extra) to your burger.");
-                    } else{
-                        System.out.println("\nAdded grilled chicken to your burger.");
-                    }
-                    condition = false;
-                    break;
-                case "4":
-                    proteinInput = "Impossible";
-                    proteinExtra = extraInput();
-                    if(proteinExtra){
-                        System.out.println("\nAdded impossible (w/ extra) to your burger.");
-                    } else{
-                        System.out.println("\nAdded impossible to your burger.");
-                    }
-                    condition = false;
-                    break;
-                case "5":
-                    proteinInput = "Veggie";
-                    proteinExtra = extraInput();
-                    if(proteinExtra){
-                        System.out.println("\nAdded veggie (w/ extra) to your burger.");
-                    } else{
-                        System.out.println("\nAdded veggie to your burger.");
-                    }
-                    condition = false;
-                    break;
-                default:
-                    System.out.println("\nInvalid input, please try again.");
-                    break;
-            }
-        }
-        Topping newTopping = new Protein(proteinInput, proteinExtra);
-        return newTopping;
-    }
-
-    public static Topping cheeseInput(){
-        String cheeseInput = "";
-        boolean cheeseExtra = false;
-        boolean condition = true;
-
-        while(condition){
-            System.out.println("\nWhat kind?");
-            System.out.println("\n1) American");
-            System.out.println("2) Cheddar");
-            System.out.println("3) Pepperjack");
-            System.out.println("4) Provolone");
-            System.out.println("5) Gouda");
-            System.out.print("\nYour choice: ");
-
-            String choice3 = scan.nextLine();
-            switch(choice3){
-                case "1":
-                    cheeseInput = "American";
-                    cheeseExtra = extraInput();
-                    if(cheeseExtra){
-                        System.out.println("\nAdded american (w/ extra) to your burger.");
-                    } else{
-                        System.out.println("\nAdded american to your burger.");
-                    }
-                    condition = false;
-                    break;
-                case "2":
-                    cheeseInput = "Cheddar";
-                    cheeseExtra = extraInput();
-                    if(cheeseExtra){
-                        System.out.println("\nAdded cheddar (w/ extra) to your burger.");
-                    } else{
-                        System.out.println("\nAdded cheddar to your burger.");
-                    }
-                    condition = false;
-                    break;
-                case "3":
-                    cheeseInput = "Pepperjack";
-                    cheeseExtra = extraInput();
-                    if(cheeseExtra){
-                        System.out.println("\nAdded pepperjack (w/ extra) to your burger.");
-                    } else{
-                        System.out.println("\nAdded pepperjack to your burger.");
-                    }
-                    condition = false;
-                    break;
-                case "4":
-                    cheeseInput = "Provolone";
-                    cheeseExtra = extraInput();
-                    if(cheeseExtra){
-                        System.out.println("\nAdded provolone (w/ extra) to your burger.");
-                    } else{
-                        System.out.println("\nAdded provolone to your burger.");
-                    }
-                    condition = false;
-                    break;
-                case "5":
-                    cheeseInput = "Gouda";
-                    cheeseExtra = extraInput();
-                    if(cheeseExtra){
-                        System.out.println("\nAdded gouda (w/ extra) to your burger.");
-                    } else{
-                        System.out.println("\nAdded gouda to your burger.");
-                    }
-                    condition = false;
-                    break;
-                default:
-                    System.out.println("\nInvalid input, please try again.");
-                    break;
-            }
-        }
-        Topping newTopping = new Cheese(cheeseInput, cheeseExtra);
-        return newTopping;
-    }
-
-    public static boolean extraInput(){
-        boolean condition = true;
-        boolean extra = false;
-
-        while(condition){
-            System.out.println("\nWould you like extra?");
-            System.out.println("\n1) Yes");
-            System.out.println("2) No");
-            System.out.print("\nYour choice: ");
-
-            String choice = scan.nextLine();
-
-            switch(choice){
-                case "1":
-                    extra = true;
-                    condition = false;
-                    break;
-                case "2":
-                    extra = false;
-                    condition = false;
-                    break;
-                default:
-                    System.out.println("\nInvalid input, please try again.");
-                    break;
-            }
-        }
-        return extra;
-    }
-
-    public static String bunType(){
+    private static String bunType(){
         printHeader("THE FOUNDATION");
         boolean condition = true;
         String bunType = "";
@@ -836,7 +655,7 @@ public class UserInterface {
         return numOfSliders;
     }
 
-    public static void addProtein(Burger burger){
+    private static void addProtein(Burger burger){
         burger.addTopping(proteinInput());
 
         boolean condition = true;
@@ -860,6 +679,83 @@ public class UserInterface {
                     break;
             }
         }
+    }
+
+    private static Topping proteinInput(){
+        printHeader("LET'S GET STACK'N");
+
+        String proteinInput = "";
+        boolean proteinExtra = false;
+        boolean condition = true;
+
+        while(condition){
+            System.out.println("\nPlease select your protein");
+            System.out.println("\n1) Beef");
+            System.out.println("2) Turkey");
+            System.out.println("3) Grilled Chicken");
+            System.out.println("4) Impossible (Vegan)");
+            System.out.println("5) Veggie");
+            System.out.print("\nYour choice: ");
+
+            String choice3 = scan.nextLine();
+            switch(choice3){
+                case "1":
+                    proteinInput = "Beef";
+                    proteinExtra = extraInput();
+                    if(proteinExtra){
+                        System.out.println("\nAdded beef (w/ extra) to your burger.");
+                    } else{
+                        System.out.println("\nAdded beef to your burger.");
+                    }
+                    condition = false;
+                    break;
+                case "2":
+                    proteinInput = "Turkey";
+                    proteinExtra = extraInput();
+                    if(proteinExtra){
+                        System.out.println("\nAdded turkey (w/ extra) to your burger.");
+                    } else{
+                        System.out.println("\nAdded turkey to your burger.");
+                    }
+                    condition = false;
+                    break;
+                case "3":
+                    proteinInput = "Grilled Chicken";
+                    proteinExtra = extraInput();
+                    if(proteinExtra){
+                        System.out.println("\nAdded grilled chicken (w/ extra) to your burger.");
+                    } else{
+                        System.out.println("\nAdded grilled chicken to your burger.");
+                    }
+                    condition = false;
+                    break;
+                case "4":
+                    proteinInput = "Impossible";
+                    proteinExtra = extraInput();
+                    if(proteinExtra){
+                        System.out.println("\nAdded impossible (w/ extra) to your burger.");
+                    } else{
+                        System.out.println("\nAdded impossible to your burger.");
+                    }
+                    condition = false;
+                    break;
+                case "5":
+                    proteinInput = "Veggie";
+                    proteinExtra = extraInput();
+                    if(proteinExtra){
+                        System.out.println("\nAdded veggie (w/ extra) to your burger.");
+                    } else{
+                        System.out.println("\nAdded veggie to your burger.");
+                    }
+                    condition = false;
+                    break;
+                default:
+                    System.out.println("\nInvalid input, please try again.");
+                    break;
+            }
+        }
+        Topping newTopping = new Protein(proteinInput, proteinExtra);
+        return newTopping;
     }
 
     private static void addCheese(Burger burger) {
@@ -887,7 +783,111 @@ public class UserInterface {
         }
     }
 
-    public static void addRegularTopping(Burger burger){
+    private static Topping cheeseInput(){
+        String cheeseInput = "";
+        boolean cheeseExtra = false;
+        boolean condition = true;
+
+        while(condition){
+            System.out.println("\nWhat kind?");
+            System.out.println("\n1) American");
+            System.out.println("2) Cheddar");
+            System.out.println("3) Pepperjack");
+            System.out.println("4) Provolone");
+            System.out.println("5) Gouda");
+            System.out.print("\nYour choice: ");
+
+            String choice3 = scan.nextLine();
+            switch(choice3){
+                case "1":
+                    cheeseInput = "American";
+                    cheeseExtra = extraInput();
+                    if(cheeseExtra){
+                        System.out.println("\nAdded american (w/ extra) to your burger.");
+                    } else{
+                        System.out.println("\nAdded american to your burger.");
+                    }
+                    condition = false;
+                    break;
+                case "2":
+                    cheeseInput = "Cheddar";
+                    cheeseExtra = extraInput();
+                    if(cheeseExtra){
+                        System.out.println("\nAdded cheddar (w/ extra) to your burger.");
+                    } else{
+                        System.out.println("\nAdded cheddar to your burger.");
+                    }
+                    condition = false;
+                    break;
+                case "3":
+                    cheeseInput = "Pepperjack";
+                    cheeseExtra = extraInput();
+                    if(cheeseExtra){
+                        System.out.println("\nAdded pepperjack (w/ extra) to your burger.");
+                    } else{
+                        System.out.println("\nAdded pepperjack to your burger.");
+                    }
+                    condition = false;
+                    break;
+                case "4":
+                    cheeseInput = "Provolone";
+                    cheeseExtra = extraInput();
+                    if(cheeseExtra){
+                        System.out.println("\nAdded provolone (w/ extra) to your burger.");
+                    } else{
+                        System.out.println("\nAdded provolone to your burger.");
+                    }
+                    condition = false;
+                    break;
+                case "5":
+                    cheeseInput = "Gouda";
+                    cheeseExtra = extraInput();
+                    if(cheeseExtra){
+                        System.out.println("\nAdded gouda (w/ extra) to your burger.");
+                    } else{
+                        System.out.println("\nAdded gouda to your burger.");
+                    }
+                    condition = false;
+                    break;
+                default:
+                    System.out.println("\nInvalid input, please try again.");
+                    break;
+            }
+        }
+        Topping newTopping = new Cheese(cheeseInput, cheeseExtra);
+        return newTopping;
+    }
+
+    private static boolean extraInput(){
+        boolean condition = true;
+        boolean extra = false;
+
+        while(condition){
+            System.out.println("\nWould you like extra?");
+            System.out.println("\n1) Yes");
+            System.out.println("2) No");
+            System.out.print("\nYour choice: ");
+
+            String choice = scan.nextLine();
+
+            switch(choice){
+                case "1":
+                    extra = true;
+                    condition = false;
+                    break;
+                case "2":
+                    extra = false;
+                    condition = false;
+                    break;
+                default:
+                    System.out.println("\nInvalid input, please try again.");
+                    break;
+            }
+        }
+        return extra;
+    }
+
+    private static void addRegularTopping(Burger burger){
         printHeader("MMMMMMM THE GOOD STUFF");
 
         boolean condition = true;
@@ -1061,6 +1061,7 @@ public class UserInterface {
         }
         return wellDone;
     }
+
     private static boolean ageVerification(){
         while (true) {
 
