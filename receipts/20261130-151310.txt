@@ -1,8 +1,0 @@
-================================
-        STACK'D SLIDERS
-================================
-Date: 11/30/2026 15:13:10
-
-Current Order: [Burger{numOfSliders=2, bunType='Kaiser', wellDone=false, toppings=[PremiumTopping{extra=false}, PremiumTopping{extra=false}, Topping{name='Lettuce'}, Topping{name='Tomato'}, Topping{name='Onions'}, Topping{name='Pickles'}, Topping{name='Ketchup'}, Topping{name='Mustard'}, Topping{name='Mayo'}]}, Drink{size='Medium', typeOfDrink='Soda'}, Side{sideType='Curly Fries'}]
-================================
-Thank you for getting Stack'd!
