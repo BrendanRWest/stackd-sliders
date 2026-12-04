@@ -181,3 +181,28 @@
     -fx-border-radius: 10px;
     -fx-padding: 12px 24px;
 }
+
+.label.home-title {
+    -fx-font-size: 48px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #242424;
+}
+
+.label.home-city {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #974A2D;
+}
+
+.label.home-slogan {
+    -fx-font-size: 24px;
+    -fx-text-fill: #77634D;
+}
+
+.label.home-footer {
+    -fx-background-color: #242424;
+    -fx-text-fill: white;
+    -fx-padding: 25px;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}

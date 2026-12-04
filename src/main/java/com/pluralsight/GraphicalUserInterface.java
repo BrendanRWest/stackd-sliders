@@ -42,23 +42,24 @@ public class GraphicalUserInterface extends Application {
     // Home screen
     private void showHomeScreen() {
 
-        Label title = new Label("Welcome to Stack'd Sliders!");
+        Label city = new Label("PITTSBURGH, PENNSYLVANIA");
+        city.getStyleClass().add("home-city");
 
-        title.getStyleClass().add("brand-title");
+        Label title = new Label("STACK'D SLIDERS");
+        title.getStyleClass().add("home-title");
 
-        Button newOrderButton = new Button("New Order");
+        Label slogan = new Label("There's A New King, And It's You");
+        slogan.getStyleClass().add("home-slogan");
+
+        Label description = new Label("You Rule!");
+
+        Button newOrderButton = new Button("Start Your Order");
         Button exitButton = new Button("Exit");
 
-        VBox root = new VBox(20);
+        newOrderButton.setPrefSize(260, 55);
+        exitButton.setPrefSize(260, 45);
 
-        root.setAlignment(Pos.CENTER);
-        root.setPadding(new Insets(30));
-
-        root.getChildren().addAll(
-                title,
-                newOrderButton,
-                exitButton
-        );
+        newOrderButton.getStyleClass().add("confirm-button");
 
         newOrderButton.setOnAction(event -> {
             newOrder = new Order();
@@ -68,6 +69,48 @@ public class GraphicalUserInterface extends Application {
         exitButton.setOnAction(event -> {
             stage.close();
         });
+
+        VBox welcome = new VBox(20);
+
+        welcome.setAlignment(Pos.CENTER_LEFT);
+        welcome.setPadding(new Insets(40));
+
+        welcome.getChildren().addAll(
+                city,
+                title,
+                slogan,
+                description,
+                newOrderButton,
+                exitButton
+        );
+
+        Image image = new Image(
+                getClass().getResource("/images/triple.jpg")
+                        .toExternalForm()
+        );
+
+        ImageView hero = new ImageView(image);
+
+        hero.setFitWidth(500);
+        hero.setFitHeight(550);
+        hero.setPreserveRatio(true);
+        hero.setSmooth(true);
+
+        HBox main = new HBox(40, welcome, hero);
+        main.setAlignment(Pos.CENTER);
+
+        Label footer = new Label(
+                "CUSTOM BURGERS  |  SIGNATURE SLIDERS  |  DRINKS  |  SIDES"
+        );
+
+        footer.getStyleClass().add("home-footer");
+        footer.setMaxWidth(Double.MAX_VALUE);
+        footer.setAlignment(Pos.CENTER);
+
+        BorderPane root = new BorderPane();
+
+        root.setCenter(main);
+        root.setBottom(footer);
 
         Scene scene = new Scene(root, 1200, 800);
 
@@ -231,7 +274,7 @@ public class GraphicalUserInterface extends Application {
         turkey.setPrefSize(180, 100);
         chicken.setPrefSize(180, 100);
 
-        Label beefName = new Label("Signature Beef");
+        Label beefName = new Label("Beefington");
 
         Label beefPrice = new Label(
                 String.format(
@@ -271,7 +314,7 @@ public class GraphicalUserInterface extends Application {
         beefName.getStyleClass().add("product-name");
         beefPrice.getStyleClass().add("product-price");
 
-        Label turkeyName = new Label("Signature Turkey");
+        Label turkeyName = new Label("Turkington");
 
         Label turkeyPrice = new Label(
                 String.format(
@@ -311,7 +354,7 @@ public class GraphicalUserInterface extends Application {
         turkeyName.getStyleClass().add("product-name");
         turkeyPrice.getStyleClass().add("product-price");
 
-        Label chickenName = new Label("Signature Chicken");
+        Label chickenName = new Label("Chickington");
 
         Label chickenPrice = new Label(
                 String.format(
@@ -360,7 +403,7 @@ public class GraphicalUserInterface extends Application {
         });
 
         chicken.setOnAction(event -> {
-            signatureSizeMenu("Chicken Breast");
+            signatureSizeMenu("Grilled Chicken");
         });
 
         GridPane menu = new GridPane();
@@ -379,6 +422,68 @@ public class GraphicalUserInterface extends Application {
         content.getChildren().addAll(title, menu);
 
         orderLayout.setCenter(content);
+    }
+
+    private void signatureCustomizationMenu(Burger burger) {
+
+        Label title = new Label("Customize Your Signature");
+        title.getStyleClass().add("title");
+
+        VBox ingredients = new VBox(10);
+
+        for (int i = 0; i < burger.getToppings().size(); i++) {
+
+            int index = i;
+
+            Label ingredient = new Label(
+                    burger.getToppings().get(i).toString()
+            );
+
+            Button remove = new Button("Remove");
+            remove.getStyleClass().add("remove-button");
+
+            remove.setOnAction(event -> {
+                burger.removeTopping(index);
+                signatureCustomizationMenu(burger);
+            });
+
+            HBox row = new HBox(20, ingredient, remove);
+            row.setAlignment(Pos.CENTER);
+
+            ingredients.getChildren().add(row);
+        }
+
+        Label price = new Label(
+                String.format("Burger Price: $%.2f", burger.getPrice())
+        );
+
+        price.getStyleClass().add("burger-price");
+
+        Button add = new Button("Add Ingredients");
+        Button finish = new Button("Finish Customizing");
+
+        finish.getStyleClass().add("confirm-button");
+
+        add.setOnAction(event -> {
+            proteinMenu(burger);
+        });
+
+        finish.setOnAction(event -> {
+            wellDoneMenu(burger);
+        });
+
+        VBox content = new VBox(
+                20, title, ingredients, price, add, finish
+        );
+
+        content.setAlignment(Pos.CENTER);
+        content.setPadding(new Insets(20));
+
+        ScrollPane scroll = new ScrollPane(content);
+        scroll.setFitToWidth(true);
+        scroll.getStyleClass().add("cart-scroll");
+
+        orderLayout.setCenter(scroll);
     }
 
     private void signatureSizeMenu(String protein) {
@@ -442,6 +547,11 @@ public class GraphicalUserInterface extends Application {
         });
 
         confirm.setOnAction(event -> {
+            if (newOrder.isEmpty()) {
+                showBurgerMenu();
+                return;
+            }
+
             ReceiptManager.createReceipt(newOrder);
 
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
@@ -650,7 +760,7 @@ public class GraphicalUserInterface extends Application {
                 Burger newBurger = new SignatureBurger(
                         numOfSliders, "Kaiser", protein
                 );
-                wellDoneMenu(newBurger);
+                signatureCustomizationMenu(newBurger);
             }
         });
 
@@ -664,7 +774,7 @@ public class GraphicalUserInterface extends Application {
                 Burger newBurger = new SignatureBurger(
                         numOfSliders, "Sesame", protein
                 );
-                wellDoneMenu(newBurger);
+                signatureCustomizationMenu(newBurger);
             }
         });
 
@@ -678,7 +788,7 @@ public class GraphicalUserInterface extends Application {
                 Burger newBurger = new SignatureBurger(
                         numOfSliders, "Potato", protein
                 );
-                wellDoneMenu(newBurger);
+                signatureCustomizationMenu(newBurger);
             }
         });
 
@@ -692,7 +802,7 @@ public class GraphicalUserInterface extends Application {
                 Burger newBurger = new SignatureBurger(
                         numOfSliders, "Pretzel", protein
                 );
-                wellDoneMenu(newBurger);
+                signatureCustomizationMenu(newBurger);
             }
         });
 
@@ -706,7 +816,7 @@ public class GraphicalUserInterface extends Application {
                 Burger newBurger = new SignatureBurger(
                         numOfSliders, "Gluten Free", protein
                 );
-                wellDoneMenu(newBurger);
+                signatureCustomizationMenu(newBurger);
             }
         });
 
@@ -759,7 +869,6 @@ public class GraphicalUserInterface extends Application {
         chickenExtra.setDisable(true);
         impossibleExtra.setDisable(true);
         veggieExtra.setDisable(true);
-        next.setDisable(true);
 
         beef.setOnAction(event -> {
             beefExtra.setDisable(!beef.isSelected());
@@ -802,17 +911,40 @@ public class GraphicalUserInterface extends Application {
         });
 
         next.setOnAction(event -> {
+            if (beef.isSelected()) {
+                newBurger.addTopping(new Protein("Beef", beefExtra.isSelected()));
+            }
+
+            if (turkey.isSelected()) {
+                newBurger.addTopping(new Protein("Turkey", turkeyExtra.isSelected()));
+            }
+
+            if (chicken.isSelected()) {
+                newBurger.addTopping(new Protein("Grilled Chicken", chickenExtra.isSelected()));
+            }
+
+            if (impossible.isSelected()) {
+                newBurger.addTopping(new Protein("Impossible", impossibleExtra.isSelected()));
+            }
+
+            if (veggie.isSelected()) {
+                newBurger.addTopping(new Protein("Veggie", veggieExtra.isSelected()));
+            }
+
             cheeseMenu(newBurger);
         });
 
-        next.disableProperty().bind(
-                beef.selectedProperty()
-                        .or(turkey.selectedProperty())
-                        .or(chicken.selectedProperty())
-                        .or(impossible.selectedProperty())
-                        .or(veggie.selectedProperty())
-                        .not()
-        );
+        if (!(newBurger instanceof SignatureBurger)) {
+
+            next.disableProperty().bind(
+                    beef.selectedProperty()
+                            .or(turkey.selectedProperty())
+                            .or(chicken.selectedProperty())
+                            .or(impossible.selectedProperty())
+                            .or(veggie.selectedProperty())
+                            .not()
+            );
+        }
 
         beef.setPrefWidth(120);
         turkey.setPrefWidth(120);
@@ -922,17 +1054,26 @@ public class GraphicalUserInterface extends Application {
         });
 
         next.setOnAction(event -> {
-            regularToppingMenu(newBurger);
+            if (american.isSelected()) {
+                newBurger.addTopping(new Cheese("American", americanExtra.isSelected()));
+            }
+            if (cheddar.isSelected()) {
+                newBurger.addTopping(new Cheese("Cheddar", cheddarExtra.isSelected()));
+            }
 
+            if (pepperjack.isSelected()) {
+                newBurger.addTopping(new Cheese("Pepperjack", pepperjackExtra.isSelected()));
+            }
+
+            if (provolone.isSelected()) {
+                newBurger.addTopping(new Cheese("Provolone", provoloneExtra.isSelected()));
+            }
+
+            if (gouda.isSelected()) {
+                newBurger.addTopping(new Cheese("Gouda", goudaExtra.isSelected()));
+            }
+            regularToppingMenu(newBurger);
         });
-        next.disableProperty().bind(
-                american.selectedProperty()
-                        .or(cheddar.selectedProperty())
-                        .or(pepperjack.selectedProperty())
-                        .or(provolone.selectedProperty())
-                        .or(gouda.selectedProperty())
-                        .not()
-        );
 
         american.setPrefWidth(120);
         cheddar.setPrefWidth(120);
@@ -1103,7 +1244,11 @@ public class GraphicalUserInterface extends Application {
                     Topping newSauce = new Sauce("Ranch");
                     newBurger.addTopping(newSauce);
                 }
-                wellDoneMenu(newBurger);
+                if (newBurger instanceof SignatureBurger) {
+                    signatureCustomizationMenu(newBurger);
+                } else {
+                    wellDoneMenu(newBurger);
+                }
 
             });
 

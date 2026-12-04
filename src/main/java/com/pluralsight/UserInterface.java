@@ -11,12 +11,18 @@ import java.time.format.DateTimeParseException;
 public class UserInterface {
     private static Order newOrder;
     private static Scanner scan = new Scanner(System.in);
+    private static final String RESET = "\u001B[0m";
+    private static final String GREEN = "\u001B[32m";
+    private static final String GOLD = "\u001B[38;5;214m";
+    private static final String BOLD = "\u001B[1m";
 
     public static void display() {
         displayHomeMenu();
     }
 
     public static void displayHomeMenu() {
+        displayBanner();
+
         boolean condition = true;
         System.out.println("\n--- Welcome to Stack'd Sliders ---");
 
@@ -45,6 +51,12 @@ public class UserInterface {
     }
 
     public static void displayOrderMenu() {
+        printHeader("GET STACK'D");
+
+        System.out.printf(
+                GREEN + BOLD + "Current Total: $%.2f%n" + RESET,
+                newOrder.getTotal()
+        );
 
         boolean condition = true;
 
@@ -86,7 +98,7 @@ public class UserInterface {
     }
 
     public static void displayAddBurgerMenu() {
-
+        printHeader("HAVE IT YOUR WAY");
         boolean nonSignature = true;
 
         System.out.println("\n1) Choose a Signature Burger");
@@ -106,6 +118,8 @@ public class UserInterface {
         }
 
         if (nonSignature) {
+
+
             String bunType = bunType();
             int numOfSliders = numOfSlidersInput();
 
@@ -142,43 +156,49 @@ public class UserInterface {
     }
 
     public static void signatureBurgerMenu() {
-
-        System.out.println("\nAll signature burgers come with one slice of american," +
-                " lettuce, tomato, pickles, ketchup" +
-                " and mustard.");
-        System.out.println("\nYou get to select the number of sliders, protein (beef, " +
-                "turkey, or chicken), and your bun type.");
-
-        int numOfSliders = numOfSlidersInput();
-        String bunType = bunType();
+        printHeader("THE SIGNATURES");
 
         boolean condition = true;
         while (condition) {
-            System.out.println("\nPlease select your signature burger");
-            System.out.println("\n1) Beefington (Beef)");
-            System.out.println("2) Turkington (Turkey)");
-            System.out.println("3) Chickington (Grilled Chicken)");
-            System.out.print("\n Your choice: ");
+            System.out.println(GOLD + BOLD + "\n[1] The Beefington (Beef)" + RESET);
+            System.out.println("Beef, American cheese, lettuce, tomato, " +
+                    "pickles, ketchup and mustard.\n");
+            System.out.println(GOLD + BOLD + "[2] The Turkington (Turkey)" + RESET);
+            System.out.println("Turkey, American cheese, lettuce, tomato, " +
+                    "pickles, ketchup and mustard.\n");
+            System.out.println(GOLD + BOLD + "[3] The Chickington (Grilled Chicken)" + RESET);
+            System.out.println("Grilled Chicken, American cheese, lettuce, tomato, " +
+                    "pickles, ketchup and mustard.\n");
+            System.out.print("\nYour choice: ");
 
             String choice = scan.nextLine();
             switch (choice) {
                 case "1":
+                    int numOfSliders = numOfSlidersInput();
+                    String bunType = bunType();
+
                     Burger signatureBurger = new SignatureBurger(numOfSliders, bunType, "Beef");
                     customizeSignatureBurger(signatureBurger);
                     condition = false;
                     break;
                 case "2":
+                    numOfSliders = numOfSlidersInput();
+                    bunType = bunType();
+
                     signatureBurger = new SignatureBurger(numOfSliders, bunType, "Turkey");
                     customizeSignatureBurger(signatureBurger);
                     condition = false;
                     break;
                 case "3":
+                    numOfSliders = numOfSlidersInput();
+                    bunType = bunType();
+
                     signatureBurger = new SignatureBurger(numOfSliders, bunType, "Grilled Chicken");
                     customizeSignatureBurger(signatureBurger);
                     condition = false;
                     break;
                 default:
-                    System.out.println("Invalid input, please try again.");
+                    System.out.println("\nInvalid input, please try again.");
                     break;
             }
         }
@@ -241,7 +261,7 @@ public class UserInterface {
                     removeToppings(signatureBurger);
                     break;
                 case "6":
-                    System.out.println(signatureBurger);
+                    System.out.println("\n" + signatureBurger);
                     break;
                 case "0":
                     System.out.println("\nSignature added: \n\n" + signatureBurger.toString());
@@ -253,6 +273,8 @@ public class UserInterface {
     }
 
     public static void displayAddDrinkMenu() {
+        printHeader("YOU THIRSTY?");
+
         boolean condition = true;
         boolean condition2 = true;
         String drinkSize = "";
@@ -357,6 +379,8 @@ public class UserInterface {
     }
 
     public static void displayAddSideMenu() {
+        printHeader("LIL SUMN SUMN");
+
         boolean condition = true;
         boolean created = false;
         String sideType = "";
@@ -416,6 +440,8 @@ public class UserInterface {
     }
 
     public static boolean displayCheckoutMenu() {
+        printHeader("HOW WE LOOKING?");
+
         boolean condition = true;
         boolean returnValue = true;
 
@@ -440,6 +466,8 @@ public class UserInterface {
                         System.out.println("\nPrice: ");
                         System.out.println(newOrder.getTotal().setScale(2));
                         ReceiptManager.createReceipt(newOrder);
+                        displayOrderAnimation();
+                        displayThankYou();
                         newOrder = null;
                         condition = false;
                         break;
@@ -475,20 +503,19 @@ public class UserInterface {
         List<Item> items = newOrder.getItems();
 
         if (items.isEmpty()) {
-            System.out.println("Your order is empty...");
+            System.out.println("\nYour order is empty...");
             return;
         }
 
         for (int i = 0; i < items.size(); i++) {
-            System.out.println((i + 1) + ") " + items.get(i) + "\n\n");
+            System.out.println((i + 1) + ") " + items.get(i) + "\n");
         }
 
-        System.out.println("0) Cancel");
-        System.out.print("Select an item number to remove: ");
+        System.out.println("\n0) Cancel");
+        System.out.print("\nSelect an item number to remove: ");
+        int choice = Integer.parseInt(scan.nextLine());
 
         try {
-
-            int choice = Integer.parseInt(scan.nextLine());
 
             if (choice == 0) {
                 return;
@@ -496,13 +523,13 @@ public class UserInterface {
 
             if (choice > 0 && choice <= items.size()) {
                 items.remove(choice - 1);
-                System.out.println("Ingredient removed!");
+                System.out.println("\nItem removed!");
             } else {
-                System.out.println("Invalid selection.");
+                System.out.println("\nInvalid selection.");
             }
 
         } catch (NumberFormatException e) {
-            System.out.println("Please enter a valid number.");
+            System.out.println("\nPlease enter a valid number.");
         }
     }
 
@@ -511,16 +538,16 @@ public class UserInterface {
         List<Topping> toppings = signatureBurger.getToppings();
 
         if (toppings.isEmpty()) {
-            System.out.println("There are no ingredients to remove.");
+            System.out.println("\bThere are no topping to remove.");
             return;
         }
 
         for (int i = 0; i < toppings.size(); i++) {
-            System.out.println((i + 1) + ") " + toppings.get(i));
+            System.out.println((i + 1) + ") " + toppings.get(i) + "\n");
         }
 
-        System.out.println("0) Cancel");
-        System.out.print("Select an ingredient to remove: ");
+        System.out.println("\b0) Cancel");
+        System.out.print("\nSelect a topping to remove: ");
 
         try {
 
@@ -532,17 +559,19 @@ public class UserInterface {
 
             if (choice > 0 && choice <= toppings.size()) {
                 signatureBurger.removeTopping(choice - 1);
-                System.out.println("Ingredient removed!");
+                System.out.println("\nTopping removed!");
             } else {
-                System.out.println("Invalid selection.");
+                System.out.println("\nInvalid selection.");
             }
 
         } catch (NumberFormatException e) {
-            System.out.println("Please enter a valid number.");
+            System.out.println("\nPlease enter a valid number.");
         }
     }
 
     public static Topping proteinInput(){
+        printHeader("LET'S GET STACK'N");
+
         String proteinInput = "";
         boolean proteinExtra = false;
         boolean condition = true;
@@ -722,7 +751,7 @@ public class UserInterface {
     }
 
     public static String bunType(){
-
+        printHeader("THE FOUNDATION");
         boolean condition = true;
         String bunType = "";
 
@@ -837,7 +866,7 @@ public class UserInterface {
 
         boolean condition = true;
         while (condition) {
-            System.out.println("\nCheeeeeeeese?");
+            printHeader("CHEEEEEEESE?");
             System.out.println("\n1) Yes");
             System.out.println("2) No");
             System.out.print("\nYour choice: ");
@@ -859,6 +888,8 @@ public class UserInterface {
     }
 
     public static void addRegularTopping(Burger burger){
+        printHeader("MMMMMMM THE GOOD STUFF");
+
         boolean condition = true;
         String name;
 
@@ -937,6 +968,8 @@ public class UserInterface {
     }
 
     private static void addSauce(Burger burger){
+        printHeader("SAUCE IT UP");
+
         boolean condition = true;
         String name;
 
@@ -1031,7 +1064,7 @@ public class UserInterface {
     private static boolean ageVerification(){
         while (true) {
 
-            System.out.println("\n--- Age Verification ---");
+            printHeader("--- AGE VERIFICATION ---");
             System.out.println("You must be 21 or older to order alcohol.");
             System.out.print("Enter your DOB (YYYY-MM-DD) or 0 to cancel: ");
 
@@ -1061,5 +1094,79 @@ public class UserInterface {
                 System.out.println("\nInvalid date. Please try again.");
             }
         }
+    }
+
+    private static void displayBanner() {
+
+        System.out.println(GOLD + BOLD + """
+          ____ _____  _    ____ _  __ _ ____
+         / ___|_   _|/ \\  / ___| |/ /(_)  _ \\
+         \\___ \\ | | / _ \\| |   | ' /  | | | |
+          ___) || |/ ___ \\ |___| . \\  | |_| |
+         |____/ |_/_/   \\_\\____|_|\\_\\ |____/
+
+                    S L I D E R S
+        =====================================
+
+                     ___________
+                   / .  .  .  .  \\
+                  /_______________\\
+                  ~~~~~~~~~~~~~~~~~
+                  =================
+                  ~~~~~~~~~~~~~~~~~
+                   \\_____________/
+
+               PITTSBURGH, PENNSYLVANIA
+
+             Have it Your Way. You Rule!
+        =====================================
+        """ + RESET);
+    }
+
+    private static void printHeader(String title) {
+
+        System.out.println();
+        System.out.println(GOLD + BOLD +
+                "============================================");
+
+        System.out.printf("  %s%n", title);
+
+        System.out.println(
+                "============================================" + RESET);
+    }
+
+    private static void displayOrderAnimation() {
+
+        System.out.println();
+
+        System.out.print(GOLD + "Preparing your order... " + RESET);
+
+        try {
+
+            System.out.print("[");
+
+            for (int i = 0; i < 20; i++) {
+                Thread.sleep(65);
+                System.out.print(GREEN + "#" + RESET);
+                System.out.flush();
+            }
+
+            System.out.println("]");
+
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+
+        System.out.println();
+    }
+
+    private static void displayThankYou() {
+
+        printHeader("YOU'RE GETTING STACK'D!");
+
+        System.out.println(GREEN + "Order successfully placed!" + RESET);
+        System.out.println("Thank you for choosing Stack'd Sliders.");
+        System.out.println("We hope to see you again!");
+        System.out.println();
     }
 }
