@@ -43,6 +43,11 @@ public class Burger implements Item{
         toppings.add(topping);
     }
 
+
+    public void removeTopping(int i) {
+        toppings.remove(i);
+    }
+
     @Override
     public BigDecimal getPrice() {
         BigDecimal total = BigDecimal.ZERO;
